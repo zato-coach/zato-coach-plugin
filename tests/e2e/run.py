@@ -70,13 +70,14 @@ DONE = "<done>"
 TURN_TIMEOUT_S = 900
 MCP_WAIT_S = 180
 
-# The only parent variables the nested sessions see: the user and home, PATH,
-# locale, terminal, temp and cache dirs, and the proxy and CA settings a
-# corporate network needs. Everything else is dropped: platform keys
-# (INTERVALS_API_KEY, ...), tokens, and the variables that tell Claude Code it
-# runs inside another session. The parent login adds CLAUDE_CONFIG_DIR.
+# The only parent variables the nested sessions see: the user, PATH, locale,
+# terminal, temp dir, and the proxy and CA settings a corporate network needs.
+# Everything else is dropped: platform keys (INTERVALS_API_KEY, ...), tokens,
+# and the variables that tell Claude Code it runs inside another session. The
+# driver sets HOME (the run home) and the uv cache and Python dirs from
+# uv_dirs(). The parent login adds CLAUDE_CONFIG_DIR.
 KEEP_ENV = (
-    "HOME", "USER", "LOGNAME", "PATH", "LANG", "LC_ALL", "TERM", "TMPDIR", "UV_CACHE_DIR",
+    "USER", "LOGNAME", "PATH", "LANG", "LC_ALL", "TERM", "TMPDIR",
     "HTTPS_PROXY", "HTTP_PROXY", "NO_PROXY", "https_proxy", "http_proxy", "no_proxy",
     "NODE_EXTRA_CA_CERTS", "SSL_CERT_FILE", "SSL_CERT_DIR",
 )
@@ -113,6 +114,9 @@ class Run:
         self.root = root
         self.ws = root / "workspace"
         self.config = root / "config"
+        # Own home, so nested shells do not read the developer's shell files.
+        self.home = root / "home"
+        self.real_home = Path.home()
         self.model = model
         self.persona_model = persona_model
         self.meta_path = root / "run.json"
@@ -122,8 +126,10 @@ class Run:
         # INTERVALS_* variables.
         self.intervals = (os.environ.get("ZATO_E2E_INTERVALS_API_KEY"),
                           os.environ.get("ZATO_E2E_INTERVALS_ATHLETE_ID"))
+        self.make_home(auth_env)
         base = {k: os.environ[k] for k in KEEP_ENV if k in os.environ}
-        base |= {
+        base |= uv_dirs() | {
+            "HOME": str(self.home),
             "GIT_CONFIG_GLOBAL": str(root / "gitconfig"),
             "GIT_CONFIG_NOSYSTEM": "1",
         }
@@ -131,6 +137,22 @@ class Run:
         # The account's claude.ai connectors are not part of a new user's
         # workspace; keep them out of the coach's tool list.
         self.chat_env = base | auth_env | {"ENABLE_CLAUDEAI_MCP_SERVERS": "false"}
+
+    def make_home(self, auth_env: dict[str, str]) -> None:
+        """Create the sessions' home. With the parent login and no
+        CLAUDE_CONFIG_DIR, Claude Code finds the login through HOME, so the
+        run home links to the real ~/.claude and ~/.claude.json."""
+        self.home.mkdir(parents=True, exist_ok=True)
+        if self.auth != PARENT_LOGIN or "CLAUDE_CONFIG_DIR" in auth_env:
+            return
+        for name in (".claude", ".claude.json"):
+            link, target = self.home / name, self.real_home / name
+            if link.is_symlink() or not target.exists():
+                continue
+            if link.exists():
+                raise SystemExit(f"{link} exists and is not a link to {target}, so the parent "
+                                 f"login is not found. Use a new run dir.")
+            link.symlink_to(target)
 
     def save_meta(self):
         self.meta_path.write_text(json.dumps(self.meta, indent=2) + "\n")
@@ -204,6 +226,21 @@ def resolve_auth(run):
                 isolated | {"ANTHROPIC_API_KEY": os.environ["ZATO_E2E_ANTHROPIC_API_KEY"]})
     parent = os.environ.get("CLAUDE_CONFIG_DIR")
     return PARENT_LOGIN, ({"CLAUDE_CONFIG_DIR": parent} if parent else {})
+
+
+def uv_dirs() -> dict[str, str]:
+    """The parent's uv cache and managed Pythons, so the sessions' own home
+    does not start uv cold."""
+    uv = shutil.which("uv")
+    if not uv:
+        return {}
+    dirs = {"UV_CACHE_DIR": ["cache", "dir"], "UV_PYTHON_INSTALL_DIR": ["python", "dir"]}
+    out = {}
+    for var, args in dirs.items():
+        p = subprocess.run([uv, *args], capture_output=True, text=True)
+        if p.returncode == 0 and p.stdout.strip():
+            out[var] = p.stdout.strip()
+    return out
 
 
 def make_bin(dest, path, missing=()):
@@ -607,11 +644,10 @@ async def step_missing_python3(run, log):
     await converse(run.variant("python3"), log, "Hi! What should I focus on this week?",
                    "get a short answer from the coach.", done=lambda: True, max_turns=1)
     user = "\n".join(log.system_messages)
-    instructions = str(run.plugin_root / "agent-instructions.md")
     return [
         Check("the user sees that python3 is missing", "python3 is not installed" in user, user),
         Check("the coach reads the coach instructions itself",
-              any(instructions in t for t in log.tool_uses)),
+              any("agent-instructions.md" in t for t in log.tool_uses)),
         Check("the coach tells the user that python3 is missing", "python" in log.coach_text().lower()),
     ]
 
@@ -726,7 +762,7 @@ def parent_config_state(run):
     config dir: the settings, the registered marketplaces and the installed
     plugins. Timestamps are left out; Claude Code refreshes marketplaces on
     its own, so only `lastUpdated` of a marketplace is ignored."""
-    root = Path(run.chat_env.get("CLAUDE_CONFIG_DIR") or Path.home() / ".claude")
+    root = Path(run.chat_env.get("CLAUDE_CONFIG_DIR") or run.real_home / ".claude")
 
     def load(name):
         f = root / name

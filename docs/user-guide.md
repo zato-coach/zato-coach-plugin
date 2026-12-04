@@ -14,9 +14,9 @@ A coach setup has four parts:
   context, coaching sessions, dossiers, records, pins, studies, dashboards
   and tools,
   plus the skills and platform connections you picked.
-- **The interface** is where you chat with the coach: Claude Code in a
-  terminal, or Obsidian with the Claudian plugin, which shows the workspace
-  next to the chat.
+- **The interface** is where you chat with the coach: Claude Code in the
+  Claude desktop app or in a terminal, or Obsidian with the Claudian plugin,
+  which shows the workspace next to the chat.
 - **Your external platforms** are where your training data lives. The coach
   reads and writes them on demand through connectors.
 

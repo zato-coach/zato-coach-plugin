@@ -145,16 +145,24 @@ status and error.
 - `CLAUDE_CONFIG_DIR` is a new folder in the run dir. The install steps
   always use it.
 - The nested sessions get a new environment. Only the variables in
-  `KEEP_ENV` in `run.py` come from yours: `HOME`, `USER`, `LOGNAME`, `PATH`,
-  locale, `TERM`, temp and cache dirs, and the proxy and CA settings. Your platform keys, such as
-  `INTERVALS_API_KEY`, and all tokens stay out. `connector-intervals` sets
+  `KEEP_ENV` in `run.py` come from yours: `USER`, `LOGNAME`, `PATH`,
+  locale, `TERM`, temp dir, and the proxy and CA settings. Your platform
+  keys, such as `INTERVALS_API_KEY`, and all tokens stay out. `connector-intervals` sets
   `INTERVALS_API_KEY` and `INTERVALS_ATHLETE_ID` itself, from the test
   account's `ZATO_E2E_*` values.
 - A `missing-*` step sets `PATH` to a folder of symlinks to the executables
   on your `PATH`, without the tool under test.
-- `HOME` is yours. The coach can reach what your home folder holds, such as
-  `~/.ssh`, `~/.config/gh` and git credential helpers. The steps do not
-  use them; a step that pushes to a remote would.
+- `HOME` is a new folder in the run dir. The nested shells do not read your
+  shell files, such as `~/.zshenv` and `~/.bashrc`, and tools that find
+  their credentials through `HOME`, such as `gh` with `~/.config/gh`, do not
+  find yours. ssh finds the home through the user account, not `HOME`, so
+  it still reads your `~/.ssh` and finds your keys. The coach can still
+  read your home folder by its full path; the steps do not do that.
+- uv uses your uv cache and your managed Pythons (`UV_CACHE_DIR`,
+  `UV_PYTHON_INSTALL_DIR`). Other caches, such as the npm cache, start
+  empty in the run home.
+- With the parent login and no `CLAUDE_CONFIG_DIR`, the run home links to
+  your `~/.claude` and `~/.claude.json`, so Claude Code finds your login.
 - git reads an empty global config and no system config, so git has no
   identity, as on a new machine.
 - The account's claude.ai connectors are switched off
@@ -190,6 +198,8 @@ The report notes a turn cap.
   bin-without-<tool>/     the PATH of missing-python3 and missing-uv
   workspace/              the user's workspace
   config/                 the isolated Claude config dir
+  home/                   HOME of all nested sessions, also of the missing-git,
+                          missing-node and connector-intervals users
   missing-git/, missing-node/, connector-intervals/
                           one new user each: workspace, config dir and, for a
                           missing tool, bin-without-<tool>/

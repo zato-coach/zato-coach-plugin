@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.1 (2026-12-04)
+
+- README: the Quickstart covers the Claude desktop app next to the terminal.
+- e2e tests: nested sessions run with their own home folder.
+
 ## 0.2.0 (2026-12-04)
 
 First public release. Workspace version 1.
