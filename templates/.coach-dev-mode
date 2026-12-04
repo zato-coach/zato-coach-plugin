@@ -1,0 +1,27 @@
+# .coach-dev-mode — skip plugin hooks during plugin development.
+#
+# Copy this file to your workspace root (next to .workspace-version). Flip any
+# hook's flag to `false` to skip it on session start. `true` = hook runs as
+# normal; `false` = hook does nothing and emits a one-line warning into the
+# session so a bypassed hook is never silent.
+#
+# Match is exact and case-sensitive: `<script-name>=true|false`. Whitespace
+# and `#` comments are ignored.
+# Unknown / missing entries are treated as `true` (active).
+#
+# Delete this file (or leave every flag at `true`) to disable dev-mode entirely.
+# `.coach-dev-mode` is gitignored in workspaces, so dev state stays per-developer.
+
+# SessionStart hooks
+check-prerequisites.sh=true
+check-workspace-version.sh=true
+load-workspace-context.sh=true
+load-session-digest.sh=true
+# Write|Edit hooks (the two enforce-*.sh are the only blockers — most likely
+# to obstruct plugin-dev edits, so they are the first you may want to flip)
+check-doc-on-write.sh=true
+enforce-context-size.sh=true
+check-context-size.sh=true
+enforce-doc-schema.sh=true
+# Stop hook (blocks the end of a turn that changed a file past the rules)
+enforce-changed-files.sh=true

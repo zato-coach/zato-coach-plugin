@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 720" role="img" aria-labelledby="title desc">
+  <title id="title">Session lifecycle: what the hooks load and what they guard</title>
+  <desc id="desc">At session start, four SessionStart hooks run in order: check-prerequisites, check-workspace-version, load-workspace-context and load-session-digest. Two of them inject content: load-workspace-context injects agent-instructions.md and every context/*.md file, and load-session-digest injects the digest computed by coach_cli.py. The other two add nudges. In a folder that binds the plugin but holds no workspace yet, load-workspace-context injects only the onboarding nudge. Together they form the session context. During the session the coach looks up everything else on demand: coach_cli.py queries, file reads and MCP connectors. On every Write or Edit, two PreToolUse hooks can deny the write (enforce-context-size and enforce-doc-schema), and after the write two PostToolUse hooks nudge (check-doc-on-write and check-context-size). At the end of every turn, the Stop hook enforce-changed-files checks every file the turn changed, whatever tool wrote it, and can block the end of the turn. The UserPromptSubmit hook record-turn-start marks the turn start.</desc>
+
+  <defs>
+    <style>
+      .core { fill: #123c40; stroke: #5fd0cc; stroke-width: 1.8; }
+      .ws { fill: #16252a; stroke: #5fd0cc; stroke-width: 1.6; }
+      .tile { fill: #16252a; stroke: #34484c; stroke-width: 1.4; }
+      .demand { fill: #16252a; stroke: #34484c; stroke-width: 1.4; stroke-dasharray: 5 4; }
+      .group { fill: none; stroke: #34484c; stroke-width: 1.2; }
+      .core-text { fill: #5fd0cc; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 14px; font-weight: 600; }
+      .core-sub { fill: #5fd0cc; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 11px; font-weight: 400; }
+      .tile-text { fill: #e6f0ee; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 13px; font-weight: 600; }
+      .tile-sub { fill: #97aaa8; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 11px; font-weight: 400; }
+      .flow { stroke: #71878a; stroke-width: 1.4; fill: none; }
+      .learn { stroke: #5fd0cc; stroke-width: 1.8; fill: none; }
+      .edge-label { fill: #5fd0cc; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 11px; font-weight: 500; font-style: italic; }
+      .axis-head { fill: #5fd0cc; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 10px; font-weight: 600; letter-spacing: 0.8px; }
+      .caption { fill: #97aaa8; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 11px; font-weight: 400; font-style: italic; }
+    </style>
+    <marker id="arrow-flow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#71878a"/>
+    </marker>
+    <marker id="arrow-learn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#5fd0cc"/>
+    </marker>
+  </defs>
+
+  <!-- session start -->
+  <text class="axis-head" x="40" y="48">SESSION START (SessionStart, in order)</text>
+  <rect class="tile" x="40" y="64" width="330" height="44" rx="8"/>
+  <text class="tile-text" x="56" y="83">check-prerequisites.sh</text>
+  <text class="tile-sub" x="56" y="99">warns when python3 or uv is missing</text>
+  <line class="flow" x1="374" y1="86" x2="494" y2="86" marker-end="url(#arrow-flow)"/>
+  <rect class="tile" x="40" y="133" width="330" height="44" rx="8"/>
+  <text class="tile-text" x="56" y="152">check-workspace-version.sh</text>
+  <text class="tile-sub" x="56" y="168">lists pending migrations</text>
+  <line class="flow" x1="374" y1="155" x2="494" y2="155" marker-end="url(#arrow-flow)"/>
+  <rect class="ws" x="40" y="203" width="330" height="44" rx="8"/>
+  <text class="tile-text" x="56" y="222">load-workspace-context.sh</text>
+  <text class="tile-sub" x="56" y="238">instructions + context/*.md, or onboarding nudge</text>
+  <line class="learn" x1="374" y1="225" x2="494" y2="225" marker-end="url(#arrow-learn)"/>
+  <rect class="ws" x="40" y="272" width="330" height="44" rx="8"/>
+  <text class="tile-text" x="56" y="291">load-session-digest.sh</text>
+  <text class="tile-sub" x="56" y="307">runs coach_cli.py digest</text>
+  <line class="learn" x1="374" y1="294" x2="494" y2="294" marker-end="url(#arrow-learn)"/>
+
+  <rect class="core" x="500" y="64" width="360" height="252" rx="10"/>
+  <text class="core-text" x="520" y="94">Session context</text>
+  <text class="core-sub" x="520" y="124">agent-instructions.md: persona and rules</text>
+  <text class="core-sub" x="520" y="144">context/*.md in full (target 25 KB)</text>
+  <text class="core-sub" x="520" y="174">digest (target 15 KB):</text>
+  <text class="core-sub" x="532" y="192">last 10 session summaries</text>
+  <text class="core-sub" x="532" y="210">pinboard: every active pin title</text>
+  <text class="core-sub" x="532" y="228">active dossiers, dashboards and tools</text>
+  <text class="core-sub" x="532" y="246">housekeeping flags</text>
+  <text class="core-sub" x="520" y="276">nudges: uv, version, onboarding</text>
+
+  <!-- during the session -->
+  <text class="axis-head" x="40" y="356">DURING THE SESSION</text>
+  <rect class="demand" x="40" y="368" width="820" height="56" rx="10"/>
+  <text class="tile-text" x="450" y="391" text-anchor="middle">Looked up on demand</text>
+  <text class="tile-sub" x="450" y="410" text-anchor="middle">coach_cli.py queries · file reads · MCP connectors</text>
+
+  <!-- write guards -->
+  <text class="axis-head" x="40" y="462">ON EVERY WRITE OR EDIT</text>
+  <rect class="ws" x="40" y="474" width="260" height="72" rx="10"/>
+  <text class="tile-text" x="170" y="496" text-anchor="middle">PreToolUse: can block</text>
+  <text class="tile-sub" x="170" y="515" text-anchor="middle">enforce-context-size.sh</text>
+  <text class="tile-sub" x="170" y="532" text-anchor="middle">enforce-doc-schema.sh</text>
+
+  <rect class="tile" x="360" y="474" width="180" height="72" rx="10"/>
+  <text class="tile-text" x="450" y="505" text-anchor="middle">Write or Edit</text>
+  <text class="tile-sub" x="450" y="523" text-anchor="middle">the file changes on disk</text>
+
+  <rect class="tile" x="600" y="474" width="260" height="72" rx="10"/>
+  <text class="tile-text" x="730" y="496" text-anchor="middle">PostToolUse: nudges</text>
+  <text class="tile-sub" x="730" y="515" text-anchor="middle">check-doc-on-write.sh</text>
+  <text class="tile-sub" x="730" y="532" text-anchor="middle">check-context-size.sh</text>
+
+  <line class="learn" x1="304" y1="510" x2="354" y2="510" marker-end="url(#arrow-learn)"/>
+  <line class="flow" x1="544" y1="510" x2="594" y2="510" marker-end="url(#arrow-flow)"/>
+
+  <!-- end-of-turn check -->
+  <text class="axis-head" x="40" y="582">AT THE END OF EVERY TURN</text>
+  <rect class="tile" x="40" y="594" width="260" height="72" rx="10"/>
+  <text class="tile-text" x="170" y="616" text-anchor="middle">UserPromptSubmit</text>
+  <text class="tile-sub" x="170" y="635" text-anchor="middle">record-turn-start.sh</text>
+  <text class="tile-sub" x="170" y="652" text-anchor="middle">marks the turn start</text>
+
+  <rect class="tile" x="360" y="594" width="180" height="72" rx="10"/>
+  <text class="tile-text" x="450" y="625" text-anchor="middle">The turn</text>
+  <text class="tile-sub" x="450" y="643" text-anchor="middle">Write, Edit, Bash, scripts</text>
+
+  <rect class="ws" x="600" y="594" width="260" height="72" rx="10"/>
+  <text class="tile-text" x="730" y="616" text-anchor="middle">Stop: can block</text>
+  <text class="tile-sub" x="730" y="635" text-anchor="middle">enforce-changed-files.sh</text>
+  <text class="tile-sub" x="730" y="652" text-anchor="middle">every file newer than the turn start</text>
+
+  <line class="flow" x1="304" y1="630" x2="354" y2="630" marker-end="url(#arrow-flow)"/>
+  <line class="learn" x1="544" y1="630" x2="594" y2="630" marker-end="url(#arrow-learn)"/>
+
+  <text class="caption" x="450" y="700" text-anchor="middle">Thresholds and schema live in coach_cli.py; the hooks that call it are thin wrappers.</text>
+</svg>

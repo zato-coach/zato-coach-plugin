@@ -1,0 +1,45 @@
+name: 🧠 New coaching skill
+description: Propose or contribute a skill for the skill library
+labels: [skill]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Skills are a **welcome, drop-in** contribution — one folder under
+        `templates/skill-library/{slug}/SKILL.md`. A good skill commits to a
+        **specific, opinionated framework** the coach enforces consistently; it
+        is not a generic domain overview. See
+        [`templates/skill-library/README.md`](https://github.com/zato-coach/zato-coach-plugin/blob/main/templates/skill-library/README.md).
+  - type: input
+    id: name
+    attributes:
+      label: Skill name
+      placeholder: e.g. Polarized endurance, training-max waves for strength
+    validations:
+      required: true
+  - type: dropdown
+    id: type
+    attributes:
+      label: Skill type
+      options:
+        - training-philosophy
+        - platform-specific-rules
+    validations:
+      required: true
+  - type: textarea
+    id: framework
+    attributes:
+      label: What framework does it encode?
+      description: The specific methodology and the concrete rules the coach would follow every session. What would it do differently from the default coach?
+    validations:
+      required: true
+  - type: dropdown
+    id: intent
+    attributes:
+      label: Are you planning to contribute it?
+      options:
+        - "Yes — I'll open a PR"
+        - "No — suggesting it for the library"
+        - Not sure yet
+    validations:
+      required: true

@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 345" role="img" aria-labelledby="title desc">
+  <title id="title">The coaching loop: knowledge compounds through the workspace</title>
+  <desc id="desc">Plan (design and push to platforms), Train (your job), and Review (reason across platforms) in sequence. From Review, an arrow curves down into the Workspace (insights become knowledge); from the Workspace, an arrow curves up into Plan (context informs the next plan). The workspace tile reads "Your workspace: profile, history, context, knowledge". A scope axis beside the loop shows it runs at any granularity: session, week, month, block, season.</desc>
+
+  <defs>
+    <style>
+      .tile { fill: #16252a; stroke: #34484c; stroke-width: 1.4; }
+      .tile-text { fill: #e6f0ee; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 15px; font-weight: 600; }
+      .tile-sub { fill: #97aaa8; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 11px; font-weight: 400; }
+      .coach { fill: #123c40; stroke: #5fd0cc; stroke-width: 1.8; }
+      .coach-text { fill: #5fd0cc; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 15px; font-weight: 600; }
+      .coach-sub { fill: #5fd0cc; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 11px; font-weight: 400; }
+      .ws { fill: #16252a; stroke: #5fd0cc; stroke-width: 1.6; }
+      .ws-text { fill: #5fd0cc; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 14px; font-weight: 600; }
+      .ws-sub { fill: #97aaa8; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 11px; font-weight: 400; }
+      .flow { stroke: #71878a; stroke-width: 1.4; fill: none; }
+      .learn { stroke: #5fd0cc; stroke-width: 1.8; fill: none; }
+      .edge-label { fill: #5fd0cc; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 11px; font-weight: 500; font-style: italic; }
+      .axis-head { fill: #5fd0cc; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 10px; font-weight: 600; letter-spacing: 0.8px; }
+      .axis-box { fill: #16252a; stroke: #34484c; stroke-width: 1.2; }
+      .axis-item { fill: #97aaa8; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 11px; font-weight: 400; }
+      .axis-line { stroke: #34484c; stroke-width: 1.2; fill: none; }
+      .caption { fill: #97aaa8; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 11px; font-weight: 400; font-style: italic; }
+    </style>
+    <marker id="arrow-flow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#71878a"/>
+    </marker>
+    <marker id="arrow-learn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#5fd0cc"/>
+    </marker>
+    <marker id="arrow-axis" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#34484c"/>
+    </marker>
+  </defs>
+
+  <!-- top row: Plan → Train → Review -->
+  <rect class="coach" x="55" y="40" width="180" height="56" rx="10"/>
+  <text class="coach-text" x="145" y="63" text-anchor="middle">Plan</text>
+  <text class="coach-sub" x="145" y="80" text-anchor="middle">design &amp; push to platforms</text>
+
+  <rect class="tile" x="315" y="40" width="180" height="56" rx="10"/>
+  <text class="tile-text" x="405" y="63" text-anchor="middle">Train</text>
+  <text class="tile-sub" x="405" y="80" text-anchor="middle">your job</text>
+
+  <rect class="coach" x="575" y="40" width="180" height="56" rx="10"/>
+  <text class="coach-text" x="665" y="63" text-anchor="middle">Review</text>
+  <text class="coach-sub" x="665" y="80" text-anchor="middle">reason across platforms</text>
+
+  <line class="flow" x1="239" y1="68" x2="309" y2="68" marker-end="url(#arrow-flow)"/>
+  <line class="flow" x1="499" y1="68" x2="569" y2="68" marker-end="url(#arrow-flow)"/>
+
+  <!-- workspace -->
+  <rect class="ws" x="285" y="225" width="240" height="72" rx="10"/>
+  <text class="ws-text" x="405" y="256" text-anchor="middle">Your workspace</text>
+  <text class="ws-sub" x="405" y="276" text-anchor="middle">profile · history · context · knowledge</text>
+
+  <!-- the learn edge, through the workspace -->
+  <path class="learn" d="M 665 100 C 665 190, 595 250, 533 259" marker-end="url(#arrow-learn)"/>
+  <path class="learn" d="M 277 259 C 215 250, 145 190, 145 104" marker-end="url(#arrow-learn)"/>
+
+  <text class="edge-label" x="618" y="165" text-anchor="end">insights become knowledge</text>
+  <text class="edge-label" x="192" y="165" text-anchor="start">context informs the next plan</text>
+
+  <!-- scope axis: the loop runs at any granularity -->
+  <text class="axis-head" x="828" y="70" text-anchor="middle">SCOPE</text>
+
+  <rect class="axis-box" x="786" y="82" width="84" height="26" rx="6"/>
+  <text class="axis-item" x="828" y="99" text-anchor="middle">session</text>
+  <line class="axis-line" x1="828" y1="111" x2="828" y2="121" marker-end="url(#arrow-axis)"/>
+
+  <rect class="axis-box" x="786" y="126" width="84" height="26" rx="6"/>
+  <text class="axis-item" x="828" y="143" text-anchor="middle">week</text>
+  <line class="axis-line" x1="828" y1="155" x2="828" y2="165" marker-end="url(#arrow-axis)"/>
+
+  <rect class="axis-box" x="786" y="170" width="84" height="26" rx="6"/>
+  <text class="axis-item" x="828" y="187" text-anchor="middle">month</text>
+  <line class="axis-line" x1="828" y1="199" x2="828" y2="209" marker-end="url(#arrow-axis)"/>
+
+  <rect class="axis-box" x="786" y="214" width="84" height="26" rx="6"/>
+  <text class="axis-item" x="828" y="231" text-anchor="middle">block</text>
+  <line class="axis-line" x1="828" y1="243" x2="828" y2="253" marker-end="url(#arrow-axis)"/>
+
+  <rect class="axis-box" x="786" y="258" width="84" height="26" rx="6"/>
+  <text class="axis-item" x="828" y="275" text-anchor="middle">season</text>
+
+  <text class="caption" x="405" y="330" text-anchor="middle">Knowledge compounds in the workspace.</text>
+</svg>

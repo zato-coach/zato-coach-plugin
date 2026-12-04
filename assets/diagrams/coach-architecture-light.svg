@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 656" role="img" aria-labelledby="title desc">
+  <title id="title">How a coach setup is put together</title>
+  <desc id="desc">The user talks to the coach through an interface: Claude Code in a terminal, or Obsidian plus Claudian. Two arrows connect them, a two-way one for the chat, and a one-way one for the outside material the user brings in (a doctor's report, a bike fit, a protocol). Obsidian is also the editor for the workspace vault, which is the same folder. At the centre, inside a "runs on your machine" zone, sits the Coach, with its Subagents (study, dashboard and tool builders) below it. They run code locally and produce charts and reports. On the right, the plugin (generic, shareable, read-only) supplies the coaching methodology, skills (plan, review, conclude), hooks that load context and enforce the document format, subagent personas, a skill library and a connector library. It is what turns a general agent into the coach. Above, external platforms (Intervals.icu, TrainingPeaks, Hevy, calendar, and any others) are reached on demand over dashed connectors. Below, the private workspace holds context, coaching sessions, dossiers, the pinboard, studies, dashboards and the toolbox, plus the user's own selection of skills and their platform connections.</desc>
+
+  <defs>
+    <style>
+      .tile { fill: #ffffff; stroke: #c4d4d2; stroke-width: 1.4; }
+      .tile-text { fill: #132326; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 14px; font-weight: 500; }
+      .tile-placeholder { fill: #f5f9f8; stroke: #c4d4d2; stroke-width: 1.4; stroke-dasharray: 5 4; }
+      .tile-text-placeholder { fill: #56696c; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 13px; font-weight: 500; font-style: italic; }
+      .agent { fill: #d7eeee; stroke: #0e6f78; stroke-width: 2; }
+      .agent-text { fill: #0e6f78; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 16px; font-weight: 600; }
+      .sub { fill: #ffffff; stroke: #0e6f78; stroke-width: 1.5; }
+      .sub-text { fill: #0e6f78; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 13px; font-weight: 600; }
+      .sub-note { fill: #56696c; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 10px; font-weight: 400; }
+      .ws { fill: #ffffff; stroke: #0e6f78; stroke-width: 1.6; }
+      .ws-text { fill: #0e6f78; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 14px; font-weight: 600; }
+      .ws-sub { fill: #56696c; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 11px; font-weight: 400; }
+      .ws-pick { fill: #0e6f78; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 11px; font-weight: 500; }
+      .zone { fill: #eef7f6; stroke: #a9d9da; stroke-width: 1; }
+      .zone-label { fill: #0e6f78; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 10px; font-weight: 600; letter-spacing: 0.6px; }
+      .row-label { fill: #56696c; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 10px; font-weight: 600; letter-spacing: 0.6px; }
+      .box { fill: #ffffff; stroke: #c4d4d2; stroke-width: 1.4; }
+      .box-text { fill: #132326; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 14px; font-weight: 600; }
+      .box-sub { fill: #56696c; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 11px; font-weight: 400; }
+      .box-em { fill: #0e6f78; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 11px; font-weight: 400; font-style: italic; }
+      .item { fill: #3d5053; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 11px; font-weight: 400; }
+      .dashed { stroke: #8a9c9e; stroke-width: 1; stroke-dasharray: 5 5; fill: none; opacity: 0.7; }
+      .link { stroke: #8a9c9e; stroke-width: 1.4; fill: none; }
+      .solid { stroke: #0e6f78; stroke-width: 1.8; fill: none; }
+      .caption { fill: #56696c; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 11px; font-weight: 400; font-style: italic; }
+      .edge-note { fill: #56696c; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 10px; font-weight: 400; font-style: italic; }
+    </style>
+    <!-- auto-start-reverse flips the head when used as marker-start, so one marker serves both ends -->
+    <marker id="a-grey" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#8a9c9e"/>
+    </marker>
+    <marker id="a-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#0e6f78"/>
+    </marker>
+  </defs>
+
+  <!-- on-demand platform connectors (drawn first; the zone fill covers their stubs) -->
+  <line class="dashed" x1="288" y1="78" x2="580" y2="278"/>
+  <line class="dashed" x1="434" y1="78" x2="580" y2="278"/>
+  <line class="dashed" x1="580" y1="78" x2="580" y2="278"/>
+  <line class="dashed" x1="726" y1="78" x2="580" y2="278"/>
+  <line class="dashed" x1="872" y1="78" x2="580" y2="278"/>
+
+  <!-- external platforms -->
+  <text class="row-label" x="580" y="22" text-anchor="middle">EXTERNAL PLATFORMS: READ &amp; WRITE, ON DEMAND</text>
+
+  <rect class="tile" x="223" y="34" width="130" height="44" rx="9"/>
+  <text class="tile-text" x="288" y="62" text-anchor="middle">Intervals.icu</text>
+
+  <rect class="tile" x="369" y="34" width="130" height="44" rx="9"/>
+  <text class="tile-text" x="434" y="62" text-anchor="middle">TrainingPeaks</text>
+
+  <rect class="tile" x="515" y="34" width="130" height="44" rx="9"/>
+  <text class="tile-text" x="580" y="62" text-anchor="middle">Hevy</text>
+
+  <rect class="tile" x="661" y="34" width="130" height="44" rx="9"/>
+  <text class="tile-text" x="726" y="62" text-anchor="middle">Calendar</text>
+
+  <rect class="tile-placeholder" x="807" y="34" width="130" height="44" rx="9"/>
+  <text class="tile-text-placeholder" x="872" y="62" text-anchor="middle">+ your platforms</text>
+
+  <!-- the local agent zone (painted over the connector stubs) -->
+  <rect class="zone" x="456" y="205" width="248" height="240" rx="20"/>
+  <text class="zone-label" x="580" y="221" text-anchor="middle">RUNS ON YOUR MACHINE</text>
+
+  <!-- coach -->
+  <circle class="agent" cx="580" cy="278" r="46"/>
+  <text class="agent-text" x="580" y="285" text-anchor="middle">Coach</text>
+
+  <!-- dispatch / report back -->
+  <line class="solid" x1="580" y1="326" x2="580" y2="356" marker-start="url(#a-teal)" marker-end="url(#a-teal)"/>
+
+  <!-- subagents -->
+  <rect class="sub" x="480" y="360" width="200" height="66" rx="10"/>
+  <text class="sub-text" x="580" y="382" text-anchor="middle">Subagents</text>
+  <text class="sub-note" x="580" y="399" text-anchor="middle">study · dashboard · tool builder</text>
+  <text class="sub-note" x="580" y="414" text-anchor="middle">run code → charts, reports</text>
+
+  <!-- user -->
+  <rect class="tile" x="22" y="240" width="110" height="68" rx="10"/>
+  <text class="tile-text" x="77" y="279" text-anchor="middle">You</text>
+
+  <!-- chat: two-way -->
+  <line class="link" x1="136" y1="264" x2="230" y2="264" marker-start="url(#a-grey)" marker-end="url(#a-grey)"/>
+  <text class="edge-note" x="183" y="255" text-anchor="middle">chat</text>
+
+  <!-- what you bring: one-way -->
+  <line class="link" x1="136" y1="298" x2="230" y2="298" marker-end="url(#a-grey)"/>
+  <text class="edge-note" x="183" y="318" text-anchor="middle">what you bring</text>
+  <text class="edge-note" x="183" y="336" text-anchor="middle">doctor's report · bike fit · protocol</text>
+
+  <!-- the GUI -->
+  <rect class="box" x="234" y="224" width="186" height="100" rx="12"/>
+  <text class="box-text" x="327" y="248" text-anchor="middle">Interface</text>
+  <text class="box-sub" x="327" y="270" text-anchor="middle">Claude Code in a terminal</text>
+  <text class="box-sub" x="327" y="289" text-anchor="middle">or Obsidian + Claudian</text>
+  <text class="box-sub" x="327" y="308" text-anchor="middle">Obsidian: browse &amp; edit vault</text>
+
+  <line class="link" x1="422" y1="274" x2="454" y2="274" marker-start="url(#a-grey)" marker-end="url(#a-grey)"/>
+
+  <!-- the GUI opens the workspace folder directly -->
+  <line class="link" x1="327" y1="327" x2="327" y2="488" marker-start="url(#a-grey)" marker-end="url(#a-grey)"/>
+  <text class="caption" x="338" y="404" text-anchor="start">the vault is the</text>
+  <text class="caption" x="338" y="419" text-anchor="start">workspace folder</text>
+
+  <!-- the plugin -->
+  <rect class="box" x="772" y="200" width="272" height="210" rx="12"/>
+  <text class="box-text" x="908" y="226" text-anchor="middle">The plugin</text>
+  <text class="box-em" x="908" y="245" text-anchor="middle">turns a general agent into the coach</text>
+  <text class="box-sub" x="908" y="263" text-anchor="middle">generic · shareable · read-only</text>
+  <text class="item" x="794" y="290" text-anchor="start">· the coaching methodology</text>
+  <text class="item" x="794" y="309" text-anchor="start">· skills: plan · review · conclude</text>
+  <text class="item" x="794" y="328" text-anchor="start">· hooks: load context · enforce format</text>
+  <text class="item" x="794" y="347" text-anchor="start">· subagent personas</text>
+  <text class="item" x="794" y="366" text-anchor="start">· skill library</text>
+  <text class="item" x="794" y="385" text-anchor="start">· connector library</text>
+
+  <line class="link" x1="770" y1="284" x2="708" y2="284" marker-end="url(#a-grey)"/>
+
+  <!-- workspace -->
+  <line class="solid" x1="580" y1="447" x2="580" y2="486" marker-start="url(#a-teal)" marker-end="url(#a-teal)"/>
+
+  <rect class="ws" x="280" y="490" width="600" height="126" rx="12"/>
+  <text class="ws-text" x="580" y="515" text-anchor="middle">Your workspace: private, plain Markdown</text>
+  <text class="ws-sub" x="580" y="537" text-anchor="middle">context · coaching sessions · dossiers · pinboard</text>
+  <text class="ws-sub" x="580" y="556" text-anchor="middle">studies · dashboards · toolbox</text>
+  <text class="ws-pick" x="580" y="580" text-anchor="middle">+ the skills you picked: from the library, or your own</text>
+  <text class="ws-pick" x="580" y="600" text-anchor="middle">+ your platform connections</text>
+
+  <text class="caption" x="580" y="640" text-anchor="middle">Dashed = fetched on demand.</text>
+</svg>

@@ -1,0 +1,46 @@
+name: 💡 Feature / change proposal
+description: Propose a change to the core plugin (substrate, CLI, hooks, plugin skills)
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The core plugin is **roadmap-driven and issue-first** — thanks for
+        proposing here before writing code. This lets us align on the design so
+        your effort lands. See [CONTRIBUTING.md](https://github.com/zato-coach/zato-coach-plugin/blob/main/CONTRIBUTING.md).
+
+        > **Contributing a connector or a coaching skill instead?** Those are
+        > drop-in extension points you can PR directly — use the dedicated
+        > "New connector" / "New coaching skill" templates.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem / motivation
+      description: What limitation or friction are you hitting? Ground it in real coaching use if you can.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed direction
+      description: How would you approach it? Rough is fine — this is where we align before any code.
+    validations:
+      required: true
+  - type: checkboxes
+    id: area
+    attributes:
+      label: Which part(s) of the core does this touch?
+      description: Tick all that apply — a change can span several.
+      options:
+        - label: Workspace substrate / frontmatter schema
+        - label: Query CLI (coach_cli.py)
+        - label: Hooks
+        - label: Plugin skills (/coach:*)
+        - label: Not sure
+  - type: checkboxes
+    id: offer
+    attributes:
+      label: Contribution
+      options:
+        - label: I'd be willing to open a PR for this once the approach is agreed.
+          required: false

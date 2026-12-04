@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 540" role="img" aria-labelledby="title desc">
+  <title id="title">The agent-native health stack</title>
+  <desc id="desc">A personal agent and its own private workspace inside a "your local agent" zone, with on-demand dashed connectors to specialized platforms (Intervals.icu, TrainingPeaks, Hevy, Oura, Apple Health, Calendar, a nutrition tracker, a symptom tracker), plus a placeholder tile indicating that any of the user's other platforms can be connected. A separate "Reports &amp; docs" source (doctor, physio, coach) feeds directly into the workspace, which holds profile, history, context, and knowledge.</desc>
+
+  <defs>
+    <style>
+      .tile { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.4; }
+      .tile-text { fill: #334155; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 13px; font-weight: 500; }
+      .tile-sub { fill: #64748b; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 11px; font-weight: 400; }
+      .tile-placeholder { fill: #f9fafb; stroke: #cbd5e1; stroke-width: 1.4; stroke-dasharray: 5 4; }
+      .tile-text-placeholder { fill: #64748b; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 13px; font-weight: 500; font-style: italic; }
+      .agent { fill: #ccfbf1; stroke: #0d9488; stroke-width: 2; }
+      .agent-text { fill: #0f766e; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 16px; font-weight: 600; }
+      .ws { fill: #ffffff; stroke: #14b8a6; stroke-width: 1.4; }
+      .ws-text { fill: #0f766e; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 13px; font-weight: 600; }
+      .ws-sub { fill: #64748b; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 11px; font-weight: 400; }
+      .zone { fill: #f0fdfa; stroke: #99f6e4; stroke-width: 1; }
+      .zone-label { fill: #0d9488; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 10px; font-weight: 600; letter-spacing: 0.6px; }
+      .dashed { stroke: #94a3b8; stroke-width: 1; stroke-dasharray: 5 5; fill: none; opacity: 0.7; }
+      .solid { stroke: #14b8a6; stroke-width: 1.8; fill: none; }
+      .docflow { stroke: #94a3b8; stroke-width: 1.4; fill: none; }
+    </style>
+    <marker id="arrow-doc" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#94a3b8"/>
+    </marker>
+  </defs>
+
+  <!-- on-demand connectors (dashed; drawn first so the zone fill covers their stubs) -->
+  <line class="dashed" x1="104" y1="74"  x2="400" y2="255"/>
+  <line class="dashed" x1="252" y1="74"  x2="400" y2="255"/>
+  <line class="dashed" x1="400" y1="74"  x2="400" y2="255"/>
+  <line class="dashed" x1="548" y1="74"  x2="400" y2="255"/>
+  <line class="dashed" x1="696" y1="74"  x2="400" y2="255"/>
+  <line class="dashed" x1="145" y1="466" x2="400" y2="255"/>
+  <line class="dashed" x1="315" y1="466" x2="400" y2="255"/>
+  <line class="dashed" x1="485" y1="466" x2="400" y2="255"/>
+  <line class="dashed" x1="655" y1="466" x2="400" y2="255"/>
+
+  <!-- personal-agent zone (covers connector stubs inside) -->
+  <rect class="zone" x="280" y="190" width="240" height="185" rx="20"/>
+  <text class="zone-label" x="400" y="204" text-anchor="middle">YOUR LOCAL AGENT</text>
+
+  <!-- agent ↔ workspace tie (solid, in the teal family) -->
+  <line class="solid" x1="400" y1="297" x2="400" y2="315"/>
+
+  <!-- agent -->
+  <circle class="agent" cx="400" cy="255" r="42"/>
+  <text class="agent-text" x="400" y="261" text-anchor="middle">Agent</text>
+
+  <!-- workspace (the agent's own) -->
+  <rect class="ws" x="290" y="315" width="220" height="50" rx="10"/>
+  <text class="ws-text" x="400" y="334" text-anchor="middle">Your workspace</text>
+  <text class="ws-sub" x="400" y="352" text-anchor="middle">profile · history · context · knowledge</text>
+
+  <!-- doc-shaped source: feeds the workspace, not an on-demand connector -->
+  <rect class="tile" x="30" y="304" width="160" height="56" rx="9"/>
+  <text class="tile-text" x="110" y="326" text-anchor="middle">Reports &amp; docs</text>
+  <text class="tile-sub" x="110" y="344" text-anchor="middle">doctor · physio · coach</text>
+  <line class="docflow" x1="192" y1="332" x2="282" y2="336" marker-end="url(#arrow-doc)"/>
+
+  <!-- top row platforms -->
+  <rect class="tile" x="39"  y="30" width="130" height="44" rx="9"/>
+  <text class="tile-text" x="104" y="58" text-anchor="middle">Intervals.icu</text>
+
+  <rect class="tile" x="187" y="30" width="130" height="44" rx="9"/>
+  <text class="tile-text" x="252" y="58" text-anchor="middle">TrainingPeaks</text>
+
+  <rect class="tile" x="335" y="30" width="130" height="44" rx="9"/>
+  <text class="tile-text" x="400" y="58" text-anchor="middle">Hevy</text>
+
+  <rect class="tile" x="483" y="30" width="130" height="44" rx="9"/>
+  <text class="tile-text" x="548" y="58" text-anchor="middle">Oura</text>
+
+  <rect class="tile" x="631" y="30" width="130" height="44" rx="9"/>
+  <text class="tile-text" x="696" y="58" text-anchor="middle">Apple Health</text>
+
+  <!-- bottom row platforms -->
+  <rect class="tile" x="75"  y="466" width="140" height="44" rx="9"/>
+  <text class="tile-text" x="145" y="494" text-anchor="middle">Calendar</text>
+
+  <rect class="tile" x="245" y="466" width="140" height="44" rx="9"/>
+  <text class="tile-text" x="315" y="494" text-anchor="middle">Nutrition tracker</text>
+
+  <rect class="tile" x="415" y="466" width="140" height="44" rx="9"/>
+  <text class="tile-text" x="485" y="494" text-anchor="middle">Symptom tracker</text>
+
+  <rect class="tile-placeholder" x="585" y="466" width="140" height="44" rx="9"/>
+  <text class="tile-text-placeholder" x="655" y="494" text-anchor="middle">+ your platforms</text>
+</svg>

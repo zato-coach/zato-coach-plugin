@@ -1,0 +1,24 @@
+{
+  "enableAllProjectMcpServers": true,
+  "autoMemoryEnabled": false,
+  "attribution": {
+    "commit": "",
+    "pr": ""
+  },
+  "extraKnownMarketplaces": {
+    "zato-marketplace": {
+      "source": {
+        "source": "github",
+        "repo": "zato-coach/zato-coach-plugin"
+      }
+    }
+  },
+  "enabledPlugins": {
+    "coach@zato-marketplace": true
+  },
+  "permissions": {
+    "allow": [
+      "Bash(uv run *coach_cli.py*)"
+    ]
+  }
+}

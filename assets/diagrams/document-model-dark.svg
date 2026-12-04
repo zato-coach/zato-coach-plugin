@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 602" role="img" aria-labelledby="title desc">
+  <title id="title">Document model: doc folders, content files, records, pins and links</title>
+  <desc id="desc">A dossier folder, dossiers/active/2026-autumn-run-plan/, holds only the primary doc 2026-autumn-run-plan.md, named after the folder, which carries the frontmatter row; an optional docs/ folder with content files such as run-2026-autumn.md and gym-2026-autumn.md, each with its own summary and an up: link back to the primary doc; and an optional attachments/ folder for charts and data pulls made with the doc, which is not indexed. A session folder has the same shape. Below it, a record in records/2026/ is the sidecar 260401-letter-back-clinic.md, one flat file, with the original next to it as 260401-letter-back-clinic.pdf. To the right, the primary doc of the session 260818-review-week links to the dossier and to the record through related:. A learning pin, pins/learnings/2026/260818-fades-in-heat.md, is one flat file whose up: link names the session that created it. All links are wikilinks that resolve by basename.</desc>
+
+  <defs>
+    <style>
+      .core { fill: #123c40; stroke: #5fd0cc; stroke-width: 1.8; }
+      .ws { fill: #16252a; stroke: #5fd0cc; stroke-width: 1.6; }
+      .tile { fill: #16252a; stroke: #34484c; stroke-width: 1.4; }
+      .demand { fill: #16252a; stroke: #34484c; stroke-width: 1.4; stroke-dasharray: 5 4; }
+      .group { fill: none; stroke: #34484c; stroke-width: 1.2; }
+      .core-text { fill: #5fd0cc; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 14px; font-weight: 600; }
+      .core-sub { fill: #5fd0cc; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 11px; font-weight: 400; }
+      .tile-text { fill: #e6f0ee; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 13px; font-weight: 600; }
+      .tile-sub { fill: #97aaa8; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 11px; font-weight: 400; }
+      .flow { stroke: #71878a; stroke-width: 1.4; fill: none; }
+      .learn { stroke: #5fd0cc; stroke-width: 1.8; fill: none; }
+      .edge-label { fill: #5fd0cc; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 11px; font-weight: 500; font-style: italic; }
+      .axis-head { fill: #5fd0cc; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 10px; font-weight: 600; letter-spacing: 0.8px; }
+      .caption { fill: #97aaa8; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 11px; font-weight: 400; font-style: italic; }
+    </style>
+    <marker id="arrow-flow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#71878a"/>
+    </marker>
+    <marker id="arrow-learn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#5fd0cc"/>
+    </marker>
+  </defs>
+
+  <!-- dossier folder -->
+  <rect class="group" x="30" y="30" width="490" height="380" rx="12"/>
+  <text class="axis-head" x="50" y="56">dossiers/active/2026-autumn-run-plan/</text>
+
+  <rect class="core" x="50" y="72" width="450" height="64" rx="10"/>
+  <text class="core-text" x="275" y="98" text-anchor="middle">2026-autumn-run-plan.md</text>
+  <text class="core-sub" x="275" y="118" text-anchor="middle">primary doc: period · type · status · summary · last_updated</text>
+
+  <rect class="tile" x="50" y="190" width="290" height="200" rx="10"/>
+  <text class="tile-text" x="66" y="214">docs/</text>
+  <text class="tile-sub" x="110" y="214">optional</text>
+  <rect class="ws" x="66" y="224" width="258" height="68" rx="8"/>
+  <text class="tile-text" x="80" y="245">run-2026-autumn.md</text>
+  <text class="tile-sub" x="80" y="263">summary · up</text>
+  <text class="tile-sub" x="80" y="280">optional: date, status, tags, related</text>
+  <rect class="ws" x="66" y="300" width="258" height="68" rx="8"/>
+  <text class="tile-text" x="80" y="321">gym-2026-autumn.md</text>
+  <text class="tile-sub" x="80" y="339">summary · up</text>
+  <text class="tile-sub" x="80" y="356">optional: date, status, tags, related</text>
+  <text class="tile-sub" x="66" y="381">basenames carry the period fragment</text>
+
+  <rect class="demand" x="360" y="190" width="140" height="200" rx="10"/>
+  <text class="tile-text" x="430" y="214" text-anchor="middle">attachments/</text>
+  <text class="tile-sub" x="430" y="232" text-anchor="middle">optional</text>
+  <text class="tile-sub" x="430" y="262" text-anchor="middle">charts, data pulls</text>
+  <text class="tile-sub" x="430" y="280" text-anchor="middle">made with the doc</text>
+  <text class="tile-sub" x="430" y="304" text-anchor="middle">not indexed,</text>
+  <text class="tile-sub" x="430" y="322" text-anchor="middle">not validated</text>
+
+  <line class="learn" x1="195" y1="186" x2="195" y2="142" marker-end="url(#arrow-learn)"/>
+  <text class="edge-label" x="205" y="168">up: on every content file</text>
+
+  <!-- session and pin -->
+  <rect class="core" x="600" y="72" width="270" height="64" rx="10"/>
+  <text class="core-text" x="735" y="98" text-anchor="middle">260818-review-week.md</text>
+  <text class="core-sub" x="735" y="118" text-anchor="middle">session primary doc · related: · supersedes:</text>
+
+  <line class="flow" x1="596" y1="104" x2="506" y2="104" marker-end="url(#arrow-flow)"/>
+  <text class="edge-label" x="551" y="96" text-anchor="middle">related:</text>
+
+  <rect class="tile" x="600" y="230" width="270" height="72" rx="10"/>
+  <text class="tile-text" x="735" y="254" text-anchor="middle">260818-fades-in-heat.md</text>
+  <text class="tile-sub" x="735" y="272" text-anchor="middle">pins/learnings/2026/ · one flat file</text>
+  <text class="tile-sub" x="735" y="289" text-anchor="middle">title · date · category · status · up</text>
+
+  <line class="learn" x1="735" y1="226" x2="735" y2="142" marker-end="url(#arrow-learn)"/>
+  <text class="edge-label" x="745" y="188">up: produced by</text>
+
+  <text class="tile-sub" x="735" y="340" text-anchor="middle">The digest shows the title only.</text>
+  <text class="tile-sub" x="735" y="358" text-anchor="middle">The body grows by one log line per status flip.</text>
+
+  <!-- record -->
+  <rect class="group" x="30" y="430" width="490" height="112" rx="12"/>
+  <text class="axis-head" x="50" y="456">records/2026/</text>
+  <rect class="core" x="50" y="468" width="450" height="58" rx="10"/>
+  <text class="core-text" x="275" y="492" text-anchor="middle">260401-letter-back-clinic.md</text>
+  <text class="core-sub" x="275" y="511" text-anchor="middle">sidecar · original next to it: 260401-letter-back-clinic.pdf</text>
+
+  <path class="flow" d="M 596 122 H 560 V 497 H 506" marker-end="url(#arrow-flow)"/>
+  <text class="edge-label" x="568" y="190">related:</text>
+
+  <text class="caption" x="450" y="578" text-anchor="middle">Frontmatter is the index. A wikilink resolves by basename: folder name, primary doc name and link target are one string.</text>
+</svg>

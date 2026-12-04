@@ -1,0 +1,48 @@
+name: 🐛 Bug report
+description: Something in the plugin is broken or behaves unexpectedly
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a bug. Bug fixes are welcome anywhere in the plugin,
+        including the core. If you already have a fix, feel free to open a PR too.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What went wrong, and what did you expect instead?
+      placeholder: I ran /coach:review week and ...
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      description: The commands or actions that trigger the bug.
+      placeholder: |
+        1. In a workspace, run ...
+        2. ...
+        3. See error
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: OS, Claude Code interface (CLI / desktop / IDE), `uv --version`, and plugin version (`.claude-plugin/plugin.json`).
+      placeholder: |
+        - OS: macOS 15.1
+        - Interface: Claude Code CLI
+        - uv: 0.5.x
+        - Plugin version: 0.x.y
+    validations:
+      required: false
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant output or logs
+      description: Paste any error output. **Redact personal or health data** from your workspace before pasting.
+      render: shell
+    validations:
+      required: false

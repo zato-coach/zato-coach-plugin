@@ -1,0 +1,21 @@
+# Changelog
+
+## 0.2.0 (2026-12-04)
+
+First public release. Workspace version 1.
+
+Zato is an AI health and training coach that runs as a Claude Code plugin.
+It keeps its memory as Markdown files in your own workspace folder.
+
+- Commands to onboard, set up and update the profile, plan, review,
+  conclude a session, file what you hand over (`/coach:add`), connect
+  platforms, build workspace skills and clean up the workspace.
+- A workspace with context, coaching sessions, dossiers, records, pins,
+  studies, dashboards and tools. It is a git repository and an Obsidian
+  vault.
+- Connectors for Garmin Connect, Intervals.icu, TrainingPeaks and Hevy.
+- A library of training-philosophy skills to install into the workspace.
+- Hooks that load the coach context at session start and check documents
+  against the workspace schema when the coach writes them.
+- A query CLI (`scripts/coach_cli.py`) that searches and validates the
+  workspace.

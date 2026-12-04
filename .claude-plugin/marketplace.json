@@ -1,0 +1,14 @@
+{
+  "name": "zato-marketplace",
+  "owner": {
+    "name": "Helge Esch & Josua Sassen"
+  },
+  "description": "Marketplace for the zato-coach-plugin and any future companion plugins.",
+  "plugins": [
+    {
+      "name": "coach",
+      "source": ".",
+      "description": "Zato: your AI health & training coach, made for Claude. Multi-platform integration, structured analysis workflows, and an intelligent context, memory & knowledge system that compounds across sessions. Sport-agnostic, connector-agnostic. Requires a separate writable workspace directory for your data."
+    }
+  ]
+}

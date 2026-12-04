@@ -1,0 +1,61 @@
+name: 🔌 New platform connector
+description: Propose or contribute support for a new training platform
+labels: [connector]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Connectors are a **welcome, drop-in** contribution — one self-describing
+        folder under `platform-connectors/{slug}/connector.md`, no command edits.
+        See [`platform-connectors/README.md`](https://github.com/zato-coach/zato-coach-plugin/blob/main/platform-connectors/README.md).
+
+        Use this issue to request a platform you'd like supported, **or** as a
+        heads-up before you open a PR adding it yourself.
+  - type: input
+    id: platform
+    attributes:
+      label: Platform name
+      placeholder: e.g. Strava, Whoop, Oura
+    validations:
+      required: true
+  - type: input
+    id: mcp
+    attributes:
+      label: MCP server
+      description: Is there an existing MCP server for this platform? Link it if so.
+      placeholder: e.g. https://github.com/... or "none yet"
+    validations:
+      required: false
+  - type: dropdown
+    id: auth
+    attributes:
+      label: Authentication
+      options:
+        - api-key
+        - cookie
+        - oauth
+        - no auth needed
+        - not sure
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      description: Drives the cross-platform source-of-truth question during onboarding.
+      options:
+        - endurance
+        - strength
+        - other
+    validations:
+      required: true
+  - type: dropdown
+    id: intent
+    attributes:
+      label: Are you planning to contribute it?
+      options:
+        - "Yes — I'll open a PR"
+        - "No — requesting someone else builds it"
+        - Not sure yet
+    validations:
+      required: true

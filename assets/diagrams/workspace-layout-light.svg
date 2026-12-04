@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 566" role="img" aria-labelledby="title desc">
+  <title id="title">A vanilla coach workspace and the rules the plugin enforces</title>
+  <desc id="desc">Left: the folder tree of a workspace with a few example documents. context/ with profile, instructions and current focus is always loaded. coaching-sessions/2026/ holds one folder per session with a primary document of the same name. dossiers/active/ holds evolving documents, each a folder with a primary document, docs/ and attachments/. records/2026/ holds what you or others provide, one sidecar file each. pins/learnings/2026/ holds one file per pin. Then studies/, dashboards/, toolbox/, inbox/ (drop anything here), .claude/skills/ and .mcp.json. Right: three rules the plugin enforces on every write: a folder-named primary document (a record is one sidecar, a pin one file), frontmatter on every document, and wikilinks between documents. The result: readable for you in any editor, Obsidian or git, and navigable for the coach through the digest, the query CLI and the links.</desc>
+
+  <defs>
+    <style>
+      .frame { fill: #ffffff; stroke: #c4d4d2; stroke-width: 1.4; }
+      .tile { fill: #ffffff; stroke: #0e6f78; stroke-width: 1.6; }
+      .coach { fill: #d7eeee; stroke: #0e6f78; stroke-width: 1.8; }
+      .t-root { fill: #0e6f78; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; font-size: 13px; font-weight: 700; }
+      .t-dir { fill: #132326; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; font-size: 12.5px; font-weight: 600; }
+      .t-file { fill: #56696c; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; font-size: 12.5px; font-weight: 400; }
+      .branch { stroke: #8a9c9e; stroke-width: 1.2; fill: none; }
+      .ann { fill: #0e6f78; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 11px; font-weight: 500; font-style: italic; }
+      .tile-text { fill: #132326; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 13px; font-weight: 600; }
+      .tile-sub { fill: #56696c; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 11px; font-weight: 400; }
+      .coach-text { fill: #0e6f78; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 13px; font-weight: 600; }
+      .coach-sub { fill: #0e6f78; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 11px; font-weight: 400; }
+      .axis-head { fill: #0e6f78; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 10px; font-weight: 600; letter-spacing: 0.8px; }
+      .note { fill: #56696c; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 11px; font-weight: 400; font-style: italic; }
+    </style>
+  </defs>
+
+  <!-- the workspace tree -->
+  <text class="axis-head" x="40" y="30">YOUR WORKSPACE</text>
+  <rect class="frame" x="40" y="44" width="430" height="486" rx="10"/>
+  <text class="t-root" x="60" y="72" xml:space="preserve">my-coaching-workspace/</text>
+  <line class="branch" x1="66" y1="90" x2="78" y2="90"/>
+  <text class="t-dir" x="84" y="94" xml:space="preserve">context/</text>
+  <text class="ann" x="455" y="94" text-anchor="end">always loaded</text>
+  <line class="branch" x1="90" y1="112" x2="102" y2="112"/>
+  <text class="t-file" x="108" y="116" xml:space="preserve">profile.md</text>
+  <line class="branch" x1="90" y1="134" x2="102" y2="134"/>
+  <text class="t-file" x="108" y="138" xml:space="preserve">instructions.md</text>
+  <line class="branch" x1="90" y1="156" x2="102" y2="156"/>
+  <line class="branch" x1="90" y1="99" x2="90" y2="156"/>
+  <text class="t-file" x="108" y="160" xml:space="preserve">current-focus.md</text>
+  <line class="branch" x1="66" y1="178" x2="78" y2="178"/>
+  <text class="t-dir" x="84" y="182" xml:space="preserve">coaching-sessions/2026/</text>
+  <line class="branch" x1="90" y1="200" x2="102" y2="200"/>
+  <line class="branch" x1="90" y1="187" x2="90" y2="200"/>
+  <text class="t-dir" x="108" y="204" xml:space="preserve">260818-review-week/</text>
+  <text class="ann" x="455" y="204" text-anchor="end">one folder per session</text>
+  <line class="branch" x1="114" y1="222" x2="126" y2="222"/>
+  <line class="branch" x1="114" y1="209" x2="114" y2="222"/>
+  <text class="t-file" x="132" y="226" xml:space="preserve">260818-review-week.md</text>
+  <line class="branch" x1="66" y1="244" x2="78" y2="244"/>
+  <text class="t-dir" x="84" y="248" xml:space="preserve">dossiers/active/</text>
+  <line class="branch" x1="90" y1="266" x2="102" y2="266"/>
+  <line class="branch" x1="90" y1="253" x2="90" y2="266"/>
+  <text class="t-dir" x="108" y="270" xml:space="preserve">2026-autumn-run-plan/</text>
+  <text class="ann" x="455" y="270" text-anchor="end">evolving documents</text>
+  <line class="branch" x1="114" y1="288" x2="126" y2="288"/>
+  <text class="t-file" x="132" y="292" xml:space="preserve">2026-autumn-run-plan.md</text>
+  <line class="branch" x1="114" y1="310" x2="126" y2="310"/>
+  <text class="t-dir" x="132" y="314" xml:space="preserve">docs/</text>
+  <line class="branch" x1="114" y1="332" x2="126" y2="332"/>
+  <line class="branch" x1="114" y1="275" x2="114" y2="332"/>
+  <text class="t-dir" x="132" y="336" xml:space="preserve">attachments/</text>
+  <line class="branch" x1="66" y1="354" x2="78" y2="354"/>
+  <text class="t-dir" x="84" y="358" xml:space="preserve">records/2026/</text>
+  <line class="branch" x1="90" y1="376" x2="102" y2="376"/>
+  <line class="branch" x1="90" y1="363" x2="90" y2="376"/>
+  <text class="t-file" x="108" y="380" xml:space="preserve">260401-letter-back-clinic.md</text>
+  <text class="ann" x="455" y="380" text-anchor="end">inputs</text>
+  <line class="branch" x1="66" y1="398" x2="78" y2="398"/>
+  <text class="t-dir" x="84" y="402" xml:space="preserve">pins/learnings/2026/</text>
+  <line class="branch" x1="90" y1="420" x2="102" y2="420"/>
+  <line class="branch" x1="90" y1="407" x2="90" y2="420"/>
+  <text class="t-file" x="108" y="424" xml:space="preserve">260818-fades-in-heat.md</text>
+  <text class="ann" x="455" y="424" text-anchor="end">one file per pin</text>
+  <line class="branch" x1="66" y1="442" x2="78" y2="442"/>
+  <text class="t-dir" x="84" y="446" xml:space="preserve">studies/  dashboards/  toolbox/</text>
+  <line class="branch" x1="66" y1="464" x2="78" y2="464"/>
+  <text class="t-dir" x="84" y="468" xml:space="preserve">inbox/</text>
+  <text class="ann" x="455" y="468" text-anchor="end">drop anything here</text>
+  <line class="branch" x1="66" y1="486" x2="78" y2="486"/>
+  <text class="t-dir" x="84" y="490" xml:space="preserve">.claude/skills/</text>
+  <text class="ann" x="455" y="490" text-anchor="end">your user-specific skills</text>
+  <line class="branch" x1="66" y1="508" x2="78" y2="508"/>
+  <line class="branch" x1="66" y1="77" x2="66" y2="508"/>
+  <text class="t-file" x="84" y="512" xml:space="preserve">.mcp.json</text>
+  <text class="ann" x="455" y="512" text-anchor="end">your platforms</text>
+
+  <!-- the rules -->
+  <text class="axis-head" x="510" y="30">RULES THE PLUGIN ENFORCES</text>
+
+  <rect class="tile" x="510" y="44" width="350" height="54" rx="8"/>
+  <text class="tile-text" x="530" y="66">One primary doc per folder</text>
+  <text class="tile-sub" x="530" y="85">named like its folder; a record is one sidecar, a pin one file</text>
+
+  <rect class="tile" x="510" y="108" width="350" height="54" rx="8"/>
+  <text class="tile-text" x="530" y="130">Frontmatter on every document</text>
+  <text class="tile-sub" x="530" y="149">summary and tags: the index of the workspace</text>
+
+  <rect class="tile" x="510" y="172" width="350" height="54" rx="8"/>
+  <text class="tile-text" x="530" y="194">[[Wikilinks]] between documents</text>
+  <text class="tile-sub" x="530" y="213">resolved by file name, checked for broken links</text>
+
+  <text class="note" x="685" y="250" text-anchor="middle">Checked on every write, and by /coach:housekeeping.</text>
+
+  <!-- the result -->
+  <text class="axis-head" x="510" y="366">THE RESULT</text>
+
+  <rect class="coach" x="510" y="380" width="350" height="66" rx="8"/>
+  <text class="coach-text" x="530" y="406">Readable for you</text>
+  <text class="coach-sub" x="530" y="426">plain Markdown: any editor, Obsidian, git history</text>
+
+  <rect class="coach" x="510" y="464" width="350" height="66" rx="8"/>
+  <text class="coach-text" x="530" y="490">Navigable for the coach</text>
+  <text class="coach-sub" x="530" y="510">digest, query CLI and links, without reading everything</text>
+</svg>

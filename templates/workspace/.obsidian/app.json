@@ -1,0 +1,14 @@
+{
+  "alwaysUpdateLinks": true,
+  "strictLineBreaks": true,
+  "propertiesInDocument": "source",
+  "userIgnoreFilters": [
+    ".claude/",
+    ".local/",
+    "/attachments\\//",
+    "/studies\\/[^\\/]+\\/(docs|src|tests)\\//",
+    "/studies\\/[^\\/]+\\/runs\\/[^\\/]+\\/(scripts|data|output)\\//",
+    "/toolbox\\/[^\\/]+\\/(src|scripts|tests|output|data)\\//",
+    "/dashboards\\/[^\\/]+\\/(src|scripts|app|static|assets|data|output|node_modules)\\//"
+  ]
+}

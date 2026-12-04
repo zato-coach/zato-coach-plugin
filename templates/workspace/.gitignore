@@ -1,0 +1,45 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# Claude Code (ignore local state; keep scaffolded settings + selected skills)
+.claude/*
+!.claude/settings.json
+!.claude/skills/
+
+# Editor
+*.swp
+*.swo
+*~
+.idea/
+.vscode/
+
+# Obsidian: the template creates the vault config once, and Obsidian
+# rewrites it. dashboards/obsidian/ notes are content and stay tracked.
+.obsidian/
+
+# Environment
+.env
+
+# Local
+*.local*
+.local/
+*.local/
+
+# Plugin developer state (per-developer hook toggles, see the plugin's CONTRIBUTING.md)
+.coach-dev-mode
+
+# Raw fetch dumps in any code-bearing project (studies, dashboards, toolbox),
+# at any depth: a study run keeps its own runs/run_*/data/raw/.
+# Bulk, rewritten whole on every fetch, re-fetchable by the fetch scripts.
+# Everything else under data/ — derived tables, the aggregate a dashboard view
+# reads — stays tracked: it is the project's own product, and it is what lets a
+# fresh clone or a synced phone open the project without refetching first.
+**/data/raw/
+
+# Python build/run artifacts (toolbox/ tools carry a pytest suite, studies and
+# dashboards run code in place — all of it via uv, all of it regenerable)
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
