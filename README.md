@@ -14,7 +14,8 @@ system (often called a "second brain" or "LLM wiki") and a defined workspace
 structure. It connects to the training, tracking, health and wellness
 platforms you already use. It plans and reviews with you, and keeps what it
 learns about you from one session to the next. It runs as a plugin in
-[Claude Code](https://code.claude.com/docs/en/overview).
+[Claude Code](https://code.claude.com/docs/en/overview), in the Claude
+desktop app or in a terminal.
 
 - **It remembers.** Plans, reviews, your documents and confirmed learnings
   are kept as files. Each session starts where the last one stopped.
@@ -44,8 +45,9 @@ learns about you from one session to the next. It runs as a plugin in
 ## Requirements
 
 - **macOS, Linux, or Windows with [WSL](https://learn.microsoft.com/windows/wsl/install).**
-- **[Claude Code](https://code.claude.com/docs/en/setup)** and an account
-  that can use it.
+- **[Claude Code](https://code.claude.com/docs/en/setup)** in a terminal,
+  or the Claude desktop app (macOS, Windows), and an account that can use
+  Claude Code.
 - **[`uv`](https://docs.astral.sh/uv/)**: `curl -LsSf https://astral.sh/uv/install.sh | sh`
   or `brew install uv`.
 - **`git`**, so that Claude Code can download the plugin from GitHub and the
@@ -58,9 +60,34 @@ Onboarding checks what each connector needs and helps you install it.
 ## Quickstart
 
 About 5 minutes to the first coaching conversation, plus 10 to 15 minutes for
-your profile.
+your profile. Start in the Claude desktop app or in a terminal.
 
-1. Create a private workspace folder. It holds everything about you.
+Your workspace is a private folder that holds everything about you. You can
+open it in Finder or Explorer at any time. `/coach:onboard` (about 5 minutes)
+creates the workspace files, sets up your platform connectors and sets up git
+version control (local only by default).
+
+### Desktop app
+
+1. In the Claude desktop app, open **Plugins** → **Add marketplace** →
+   **Add from a repository** and type `zato-coach/zato-coach-plugin`. The
+   marketplace then shows under **Manage marketplaces**. Make sure that the
+   `coach` plugin from this marketplace is installed and active.
+2. Open the **Code** tab (top left) and start a new session (**+**). Below
+   the chat line, create or select an empty folder for your workspace, for
+   example `my-coach`.
+3. Type `/coach:onboard`. If the app does not detect it as a command, the
+   plugin is not active: activate it and try again.
+4. When the coach asks you to restart, start a new session in the same
+   folder, or click reload (circular arrow) in the connectors panel on the
+   right. Then the connectors load.
+
+Not yet tested in the desktop app: connectors that keep their key in `.env`
+(Garmin, Hevy, Intervals.icu) and the plugin update.
+
+### Terminal
+
+1. Create the workspace folder.
    ```bash
    mkdir my-coaching-workspace && cd my-coaching-workspace
    ```
@@ -76,18 +103,19 @@ your profile.
    ```bash
    claude
    ```
-   Then type `/coach:onboard`. Onboarding (about 5 minutes) creates the
-   workspace files, sets up your platform connectors and sets up git version
-   control (local only by default).
+   Then type `/coach:onboard`.
 5. Exit Claude Code (`/exit`) and start it again, so that the connectors load:
    ```bash
    source .env && claude
    ```
    (Use `claude` only if there is no `.env`.)
-6. Type `/coach:setup-profile`. The coach asks who you are, what you train,
+
+### After onboarding
+
+1. Type `/coach:setup-profile`. The coach asks who you are, what you train,
    your goals, your injuries and your current training (10 to 15 minutes).
    You can stop at any point and run it again later to continue.
-7. (Recommended) Open the workspace folder as a vault in
+2. (Recommended) Open the workspace folder as a vault in
    [Obsidian](https://obsidian.md). There you see your documents, their links
    as a graph, and live dashboards. Install these community plugins
    (**Settings → Community plugins**, turn off Restricted mode, then
@@ -101,12 +129,16 @@ your profile.
      each.
    - **Hidden Folder Access** (optional), to show dot-folders such as
      `.claude/` in the file explorer.
-8. Start coaching. Ask a question, review your last session
+3. Start coaching. Ask a question, review your last session
    (`/coach:review`), or plan your next week (`/coach:plan week`).
 
-Every session after that, start Claude Code in the workspace folder with
-`source .env && claude` (or `claude` if there is no `.env`), or open Claudian
-in Obsidian.
+Every session after that, open the workspace folder in one of these:
+
+- **Desktop app**: a new session in the **Code** tab with the workspace
+  folder selected.
+- **Terminal**: `source .env && claude` in the workspace folder (or `claude`
+  if there is no `.env`).
+- **Obsidian**: open Claudian.
 
 To update the plugin, run this in the workspace folder:
 
