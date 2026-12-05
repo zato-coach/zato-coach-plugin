@@ -2392,6 +2392,49 @@ def test_changed_since_blocks_content_file_without_owner_up(tmp_path):
     assert f'{rel}: up: must name the owning doc folder' in r.stdout
 
 
+LONG_SUMMARY = "s" * (coach_cli.SUMMARY_MAX_CHARS + 1)
+LONG_TITLE = "t" * (coach_cli.PIN_TITLE_MAX_CHARS + 1)
+OVER_BUDGET = {
+    "session": (SESSION_PATH,
+                SESSION_OK.replace("a clean session", LONG_SUMMARY),
+                "summary exceeds budget"),
+    "content": ("dossiers/active/260617-plan-x/docs/notes-260617.md",
+                f'---\nsummary: {LONG_SUMMARY}\nup: "[[260617-plan-x]]"\n---\n',
+                "summary exceeds budget"),
+    "pin": ("pins/open-questions/2026/260617-q.md",
+            f'---\ntitle: "{LONG_TITLE}"\ndate: 2026-06-17\n'
+            f'category: open-questions\nstatus: active\n'
+            f'up: "[[260617-review-x]]"\n---\nWatch it.\n',
+            "title exceeds budget"),
+}
+
+
+@pytest.mark.parametrize("form", OVER_BUDGET)
+def test_changed_since_blocks_budget_in_changed_file(tmp_path, form):
+    rel, text, message = OVER_BUDGET[form]
+    r = _changed(tmp_path / "ws", {rel: text})
+    assert r.returncode == 2
+    assert f"{rel}: {message}" in r.stdout
+
+
+@pytest.mark.parametrize("form", OVER_BUDGET)
+def test_changed_since_ignores_budget_in_unchanged_file(tmp_path, form):
+    # the turn changed only a clean session; the file over budget is older
+    clean = "coaching-sessions/2026/260617-planning-y/260617-planning-y.md"
+    rel, text, _ = OVER_BUDGET[form]
+    r = _changed(tmp_path / "ws", {clean: SESSION_OK, rel: text},
+                 before={rel})
+    assert r.returncode == 0, r.stdout
+    assert rel not in r.stdout
+
+
+@pytest.mark.parametrize("form", OVER_BUDGET)
+def test_pending_write_does_not_block_on_budget(tmp_path, form):
+    rel, text, _ = OVER_BUDGET[form]
+    r = _pending(tmp_path, str(tmp_path / rel), content=text)
+    assert r.returncode == 0, r.stdout
+
+
 def test_changed_since_ignores_files_older_than_the_stamp(tmp_path):
     bad = SESSION_OK.replace("status: active\n", "status: open\n")
     r = _changed(tmp_path / "ws", {SESSION_PATH: bad}, before={SESSION_PATH})
