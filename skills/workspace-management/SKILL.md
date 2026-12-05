@@ -124,10 +124,11 @@ change, never an ad-hoc addition in one workspace.
   well.
 - One end-of-turn check. **Block** (Stop, `validate --changed-since`): every
   doc and pin the turn changed, whatever tool wrote it (Bash and scripts
-  too), gets the full-file Write block, also for a violation the file had
-  before. A turn that changed `context/*.md` also blocks while the folder
-  is over its hard limit (`references/context.md`). You get one chance to
-  fix before the turn ends.
+  too), gets the full-file Write block and the `summary` and pin `title`
+  budgets, also for a violation the file had before. Draft freely, but
+  shorten before the turn ends. A turn that changed `context/*.md` also
+  blocks while the folder is over its hard limit (`references/context.md`).
+  You get one chance to fix before the turn ends.
 
 ## The Placement Rule
 
