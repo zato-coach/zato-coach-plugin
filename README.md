@@ -35,6 +35,10 @@ desktop app or in a terminal.
   race-based paces, concurrent strength and endurance, Longevity Protocol,
   ...) as a skill and the coach follows it in every session.
 
+To see a workspace in use, look around the
+[demo workspace](https://github.com/zato-coach/zato-coach-demo-workspace)
+of an invented athlete before you set up your own.
+
 <!-- Demo GIF: a first coaching session in the demo workspace. -->
 
 <picture>
@@ -48,6 +52,9 @@ desktop app or in a terminal.
 - **[Claude Code](https://code.claude.com/docs/en/setup)** in a terminal,
   or the Claude desktop app (macOS, Windows), and an account that can use
   Claude Code.
+- **The latest Opus or Fable model**, at medium effort or higher. The advice
+  of the coach is only as good as the model: a higher effort or the larger
+  model gives better results.
 - **[`uv`](https://docs.astral.sh/uv/)**: `curl -LsSf https://astral.sh/uv/install.sh | sh`
   or `brew install uv`.
 - **`git`**, so that Claude Code can download the plugin from GitHub and the
