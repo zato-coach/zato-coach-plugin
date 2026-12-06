@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.2 (2026-12-05)
+
+- The end-of-turn check blocks when a file the turn changed has a summary or a pin title over budget, also when the coach wrote it through Bash or a script.
+- Homepage: https://zato.coach
+
 ## 0.2.1 (2026-12-04)
 
 - README: the Quickstart covers the Claude desktop app next to the terminal.

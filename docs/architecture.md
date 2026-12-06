@@ -137,8 +137,9 @@ file times, not git.
 | `record-turn-start.sh` | UserPromptSubmit | Creates or touches the session's stamp file in `${CLAUDE_PLUGIN_DATA}/turn-start/`, outside the workspace. Its mtime is the turn start. Removes stamps older than 7 days. Silent. |
 | `enforce-changed-files.sh` | Stop | Finds the `.md` files under `coaching-sessions/`, `dossiers/`, `records/`, `pins/` and `context/` that are newer than the stamp. Without one it exits before it starts the CLI. Otherwise runs `validate --changed-since` and blocks the stop with the violations, so the coach fixes them in the same turn. |
 
-The check treats every changed doc file and pin as a full-file Write, so a
-violation that was in the file before the turn also blocks. When the turn
+The check applies the end-of-turn rules of [Validation](#validation) to
+every changed doc file and pin, so a violation that was in the file before
+the turn also blocks. When the turn
 changed a top-level `context/*.md` file, the
 [`context/` budget](#layer-1-the-persona-and-context) hard limit blocks on
 the total, also when the turn did not make it larger.
@@ -361,7 +362,8 @@ constants in `coach_cli.py`.
 
 #### Budgets
 
-`validate` nudges when a text is over its limit. The CLI never cuts text.
+`validate` nudges when a text is over its limit. The end-of-turn check
+blocks on two of them ([Validation](#validation)). The CLI never cuts text.
 
 | Constant | Value | Limit |
 |---|---|---|
@@ -422,8 +424,10 @@ The creation of a `docs/` file whose name does not carry its owner's
 temporal fragment also blocks.
 
 The end-of-turn check treats every changed doc file and pin as a full-file
-Write. It leaves out the `docs/` basename rule, because a file time cannot
-tell a new file from a changed one.
+Write. It also blocks on the `summary` and pin `title` budgets, which are
+nudges at write time, so the coach can draft first and shorten before the
+turn ends. It leaves out the `docs/` basename rule, because a file time
+cannot tell a new file from a changed one.
 
 **Nudges** (the write goes through): everything else `validate` reports is
 a nudge. The "The Frontmatter Dialect" section of

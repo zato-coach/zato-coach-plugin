@@ -1546,11 +1546,7 @@ def _content_file_violations(workspace, doc):
             continue
         label = f"{p}: content file '{name}': "
         v.extend(schema_violations("content", cf["fields"], label, own))
-        if cf["summary"] and len(one_line(cf["summary"])) > SUMMARY_MAX_CHARS:
-            v.append(f"{label}summary exceeds budget "
-                     f"({len(one_line(cf['summary']))} > {SUMMARY_MAX_CHARS} chars) — "
-                     f"frontmatter is an index, not the document; move detail "
-                     f"to the body")
+        v.extend(_frontmatter_budget_violations("content", cf["fields"], label))
         v.extend(_wikilink_list_violations(workspace, label, "related",
                                            cf["related"], own))
     return v
@@ -1654,20 +1650,27 @@ def _dossier_lifecycle_violations(doc):
     return v
 
 
-def _budget_violations(doc):
-    """Frontmatter terseness budgets. Frontmatter is an index, not the
-    document — it rides in every session digest, so oversized fields are
-    bloat. All lengths are measured on whitespace-normalized text (one_line),
-    so YAML folding/indentation never distorts counts."""
-    p = doc["path"]
-    v = []
-    if doc["summary"]:
-        n = len(one_line(doc["summary"]))
-        if n > SUMMARY_MAX_CHARS:
-            v.append(f"{p}: summary exceeds budget ({n} > {SUMMARY_MAX_CHARS} chars) — "
-                     f"frontmatter is an index, not the document; move detail "
-                     f"to the body")
-    return v
+def _frontmatter_budget_violations(form, fields, label):
+    """Frontmatter terseness budgets: a pin's title ≤ PIN_TITLE_MAX_CHARS
+    (with title-only auto-ingest the title IS the retrieval interface), the
+    summary of every other form ≤ SUMMARY_MAX_CHARS. Frontmatter is an index,
+    not the document: it rides in every session digest, so oversized fields
+    are bloat. Lengths are measured on whitespace-normalized text (one_line),
+    so YAML folding/indentation never distorts counts. FIELDS is the parsed
+    frontmatter; LABEL locates the file."""
+    if form == "pin":
+        key, limit, hint = ("title", PIN_TITLE_MAX_CHARS,
+                            "the title is the retrieval interface: state the "
+                            "fact or constraint, telegraphically")
+    else:
+        key, limit, hint = ("summary", SUMMARY_MAX_CHARS,
+                            "frontmatter is an index, not the document; move "
+                            "detail to the body")
+    value = fields.get(key)
+    n = len(one_line(value)) if value is not None else 0
+    if n <= limit:
+        return []
+    return [f"{label}{key} exceeds budget ({n} > {limit} chars) — {hint}"]
 
 
 def _unknown_key_violations(prefix, form, keys, allowed):
@@ -1699,7 +1702,7 @@ def doc_violations(workspace, doc):
     if doc["form"] == "record":
         v.extend(_dated_name_violations(p, doc["date"], "record"))
     v.extend(_record_link_violations(workspace, doc))
-    v.extend(_budget_violations(doc))
+    v.extend(_frontmatter_budget_violations(doc["form"], doc["fields"], f"{p}: "))
     v.extend(_frontpage_body_violations(doc))
     v.extend(_project_shape_violations(doc))
     v.extend(_root_shape_violations(doc))
@@ -1713,9 +1716,8 @@ def doc_violations(workspace, doc):
 def pin_violations(workspace, pin):
     """All pin-scoped checks for one pin file. The dialect is uniform across
     every category: one closed key set, one status enum, name grammar
-    {YYMMDD}-{slug}.md filed under the year of date:. Budgets: title ≤
-    PIN_TITLE_MAX_CHARS (with title-only auto-ingest the title IS the
-    retrieval interface); the body is nudged in two tiers
+    {YYMMDD}-{slug}.md filed under the year of date:. Title budget:
+    `_frontmatter_budget_violations`. The body is nudged in two tiers
     (PIN_BODY_NUDGE_CHARS / PIN_BODY_STRONG_CHARS), never cut — the flip
     log grows it legitimately, and the thread lives in session bodies."""
     p = pin["path"]
@@ -1728,12 +1730,7 @@ def pin_violations(workspace, pin):
         v.append(f"{p}: category '{pin['category_key']}' does not match the "
                  f"folder (pins/{pin['category']}/) — the key mirrors the "
                  f"folder, which stays authoritative")
-    if pin["title"]:
-        n = len(one_line(pin["title"]))
-        if n > PIN_TITLE_MAX_CHARS:
-            v.append(f"{p}: title exceeds budget ({n} > {PIN_TITLE_MAX_CHARS} "
-                     f"chars) — the title is the retrieval interface: state "
-                     f"the fact or constraint, telegraphically")
+    v.extend(_frontmatter_budget_violations("pin", pin["fields"], f"{p}: "))
     if pin["body"]:
         n = len(one_line(pin["body"]))
         if n > PIN_BODY_STRONG_CHARS:
@@ -2452,7 +2449,8 @@ def changed_file_violations(workspace, stamp):
     """Blocking violations in the files that changed after STAMP's mtime,
     for the Stop hook: every doc file and pin under TURN_CHECK_DIRS gets the
     full-Write subset of `_pending_blocking_violations` (the tool that wrote
-    it is unknown, so the whole file is the write). A change to a top-level
+    it is unknown, so the whole file is the write) plus the summary and pin
+    title budgets. A change to a top-level
     context/*.md file adds the hard size limit on the context/ total, also
     when the turn made the total smaller. The basename fragment rule is left
     out: a file time cannot tell a new file from a changed one."""
@@ -2471,8 +2469,11 @@ def changed_file_violations(workspace, stamp):
         if err is None:
             data, err = _parse_frontmatter_text(text, f.name)
         owner = rel.parent.parent.name if form == "content" else None
+        label = f"{rel.as_posix()}: "
         violations.extend(_pending_blocking_violations(
-            form, data, err, True, f"{rel.as_posix()}: ", owner=owner))
+            form, data, err, True, label, owner=owner))
+        if data is not None:
+            violations.extend(_frontmatter_budget_violations(form, data, label))
     if any(f.parent == ws / "context" for f in changed):
         level, msg = context_size_status(ws)
         if level == 2:
@@ -2793,9 +2794,10 @@ def build_parser():
                           "for the PreToolUse guard")
     use.add_argument("--changed-since", default=None, type=Path,
                      metavar="FILE",
-                     help="block (exit 2) on a blocking violation in a doc "
-                          "file, pin or context/*.md changed after FILE's "
-                          "mtime, for the Stop hook")
+                     help="block (exit 2) on a blocking violation or a "
+                          "summary or pin title over budget in a doc file or "
+                          "pin, or on the context/ hard limit, for the files "
+                          "changed after FILE's mtime; for the Stop hook")
     p = command("archive",
                 "archive a dossier: stamp status + archived: date, then move "
                 "it to archive/{year of that date} — a pure move, the name "
