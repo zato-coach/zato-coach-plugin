@@ -27,7 +27,7 @@ the workspace template.
 | `missing-uv` | new session in the workspace, `uv` off `PATH` |
 | `missing-git` | `claude plugin marketplace add` from GitHub in a new folder, `git` off `PATH` |
 | `missing-node` | install and `/coach:onboard` in a new folder with Hevy chosen, `node`, `npx` and `npm` off `PATH` |
-| `connector-intervals` | install and `/coach:onboard` in a new folder with Intervals.icu, then a new session with the account's credentials |
+| `connector-intervals` | install and `/coach:onboard` in a new folder with Intervals.icu, then a new session with the account's credentials in `.env` only |
 
 Each chat step is a new session, as for a user who restarts Claude Code. The
 `missing-*` steps leave one tool off the nested sessions' `PATH`. The steps
@@ -131,13 +131,17 @@ driver never reads `INTERVALS_API_KEY` or `INTERVALS_ATHLETE_ID` from your
 environment, so a key of your own account stays out of the test. Do not
 use a real athlete's account: the coach reads its data.
 
-The simulated user chooses to add the key to `.env` itself. After onboarding,
-the driver appends the two export lines to the workspace `.env`, as the user
-would, and starts the next session with both variables set, as
-`source .env && claude` does. The key is then in the run dir; delete the run
-dir or keep it private. Before its first message, that session waits until
-the `intervals-icu` server has started, and the report gives the server's
-status and error.
+The simulated user keeps the key out of the chat. After onboarding, the
+driver appends two `NAME=value` lines without `export` to the workspace
+`.env`, as the user would. The next session starts without the variables
+in its environment, as plain `claude` does, so the server must load `.env`
+itself. The key is then in the run dir; delete the run dir or keep it
+private. On macOS the onboarding can open `.env` in TextEdit
+(`/coach:add-connector` runs `open -e .env`); close it. Before its first
+message, that session waits until the `intervals-icu` server has started,
+and the report gives the server's status and error. intervals-kit starts
+without keys and returns an error as a normal tool result, so the step
+counts a tool call only when it returns data without an `"error"` key.
 
 ## Isolation
 
@@ -147,9 +151,9 @@ status and error.
 - The nested sessions get a new environment. Only the variables in
   `KEEP_ENV` in `run.py` come from yours: `USER`, `LOGNAME`, `PATH`,
   locale, `TERM`, temp dir, and the proxy and CA settings. Your platform
-  keys, such as `INTERVALS_API_KEY`, and all tokens stay out. `connector-intervals` sets
-  `INTERVALS_API_KEY` and `INTERVALS_ATHLETE_ID` itself, from the test
-  account's `ZATO_E2E_*` values.
+  keys, such as `INTERVALS_API_KEY`, and all tokens stay out.
+  `connector-intervals` writes the test account's `ZATO_E2E_*` values to the
+  workspace `.env` only.
 - A `missing-*` step sets `PATH` to a folder of symlinks to the executables
   on your `PATH`, without the tool under test.
 - `HOME` is a new folder in the run dir. The nested shells do not read your

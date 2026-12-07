@@ -138,7 +138,7 @@ The table lists which file owns which rule. The principle is in
 | `skills/code-style/SKILL.md` | code style |
 | the other skills | the procedure and the rules of one workflow each |
 | `agents/*.md` | a persona's division of labor, write scope, build discipline and report |
-| `platform-connectors/README.md` | connector frontmatter schema and body contract |
+| `platform-connectors/README.md` | connector frontmatter schema and body contract, the key store and form (Keys) |
 | `migrations/README.md` | when to write a migration guide, its file name and its shape |
 | `scripts/coach_cli.py` | the enforced key sets, enums and budgets (sync tests pin the key table, the enums and the budget numbers in the core to the constants) |
 

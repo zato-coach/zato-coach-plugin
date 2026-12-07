@@ -54,7 +54,7 @@ description: One-line summary, shown in the platform-selection menu
 auth: api-key | cookie | oauth | none   # how the connector authenticates
 requires: [node]                         # runtime prerequisites: node | uv
 category: endurance                      # free-form token, for example endurance, strength, nutrition
-env-vars: [VAR_NAME, ...]                # env vars the MCP block references ([] if none)
+env-vars: [VAR_NAME, ...]                # keys the server reads from .env ([] if none)
 mcp-key: slug                            # key merged into .mcp.json mcpServers
 ---
 ```
@@ -63,7 +63,7 @@ mcp-key: slug                            # key merged into .mcp.json mcpServers
   OAuth steps in the body, or no credential step for `none`.
 - `requires` names the runtime the server needs. The coach checks it before
   setup (`npx` for `node`, `uvx` for `uv`).
-- `env-vars` names the secrets that the coach puts in `.env`.
+- `env-vars` names the keys that the user enters in `.env` (Keys, below).
 - `category` is a free-form token for the domain the platform covers, not an
   enum; pick an existing token when one fits, or make up a new one. Two
   connected platforms with the same category are a hint that they need
@@ -76,10 +76,11 @@ After the frontmatter, the body is free-form markdown that the coach reads and
 follows for this platform. It should contain, in order:
 
 1. **Setup guidance:** the platform-specific credential steps: which key or
-   cookie, where the user gets it, the env var names; for cookie or OAuth
+   cookie, where the user gets it, the `.env` lines; for cookie or OAuth
    auth, the auth steps. Platform facts the user needs, for example what
-   the connector cannot do. `/coach:add-connector` owns the runtime check,
-   the secret store, the restart note and the coaching insight.
+   the connector cannot do. Keys (below) defines the key store.
+   `/coach:add-connector` owns the runtime check, opening `.env` for the
+   user, the restart note and the coaching insight.
 2. **`## Verify`:** a read-only smoke test that the coach runs after
    setup.
 3. **A fenced `json` block** under a `## .mcp.json block` heading containing
@@ -87,6 +88,31 @@ follows for this platform. It should contain, in order:
    keyed by `mcp-key`. The flow merges this verbatim into the workspace
    `.mcp.json`. This is the single source of truth for the server command; the
    workspace template ships an empty `{ "mcpServers": {} }`.
+
+## Keys
+
+The keys of all connectors live in one file: `.env` at the workspace root,
+one `NAME=value` line each. `.gitignore` keeps `.env*` out of git.
+
+A server that needs keys loads `.env` itself when it starts. Its entry
+runs the server command through `sh`. It holds no `${...}` placeholder and
+no `env` block for keys:
+
+```json
+"intervals-icu": {
+  "command": "sh",
+  "args": ["-c", "set -a; . ./.env; set +a; exec uvx intervals-kit"]
+}
+```
+
+- `set -a` exports every variable that `.env` sets, so a line needs no
+  `export`.
+- `sh` reads `.env` as shell code: put a value with spaces or `$` in
+  single quotes (`NAME='value'`).
+- `./.env` is relative: Claude Code starts the server in the workspace
+  folder.
+
+A server without keys keeps its plain command (TrainingPeaks).
 
 ## Adding a New Connector
 

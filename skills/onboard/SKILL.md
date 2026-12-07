@@ -142,15 +142,15 @@ Commit all workspace files (and push in case a remote exists).
   `/coach:setup-profile`
 
 **How to start the coach next time:** a new Claude Code session from the
-workspace directory — the plugin is bound to this folder and loads on its own:
+workspace directory — the plugin is bound to this folder and loads on its own.
+In the desktop app, a new session with the workspace folder selected. In a
+terminal:
 ```
 cd {workspace path}
-source .env && claude
+claude
 ```
-If they're using a different secrets approach (global shell exports or
-`.claude/settings.local.json` rather than `.env`), they can drop the
-`source .env &&` part. Someone running the plugin from a checkout with
-`--plugin-dir` keeps passing that flag.
+Someone running the plugin from a checkout with `--plugin-dir` keeps
+passing that flag.
 
 **Suggest something concrete to try**: "Ask me to plan your next training
 week".
@@ -175,8 +175,5 @@ week".
   dashboards. If they are interested, walk them through the "One-time
   setup" section of `dashboards/obsidian/obsidian.md` (Dataview for the
   dashboards, Claudian to run this chat inside Obsidian, Hidden Folder
-  Access). If they will use Claudian, list the variable names from their
-  `.env` and tell them to paste those as `NAME=value` lines into Claudian →
-  Settings → General → Environment → Shared Environment, since Claudian
-  does not source `.env`. Obsidian is entirely optional: the coach and
-  every command work the same without it.
+  Access). Obsidian is entirely optional: the coach and every command work
+  the same without it.

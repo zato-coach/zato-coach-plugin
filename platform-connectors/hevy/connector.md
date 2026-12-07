@@ -16,8 +16,8 @@ Strength and gym tracking.
 
 The user creates an API key in Hevy: Settings, API, generate key.
 
-```bash
-export HEVY_API_KEY="hvy_abc123..."
+```
+HEVY_API_KEY=hvy_abc123...
 ```
 
 ## Verify
@@ -28,10 +28,7 @@ Call `get-workout-count`, then fetch the most recent workout.
 
 ```json
 "hevy": {
-  "command": "npx",
-  "args": ["-y", "hevy-mcp"],
-  "env": {
-    "HEVY_API_KEY": "${HEVY_API_KEY}"
-  }
+  "command": "sh",
+  "args": ["-c", "set -a; . ./.env; set +a; exec npx -y hevy-mcp"]
 }
 ```

@@ -41,11 +41,7 @@ Two more community plugins, same **Browse** dialog:
 
 - **Claudian** (recommended) runs the Claude Code chat inside Obsidian, so
   you coach next to your notes. The coach plugin itself is already bound to
-  this workspace by the terminal install, so Claudian finds it. Claudian
-  does not run `source .env`: open Claudian → **Settings → General →
-  Environment → Shared Environment** and paste the variables from `.env`,
-  one `NAME=value` line each (drop the `export`). Without this the platform
-  connectors have no credentials in a Claudian session.
+  this workspace by the terminal install, so Claudian finds it.
 - **Hidden Folder Access** (fully optional) shows dot-folders such as
   `.claude/` in the file explorer.
 

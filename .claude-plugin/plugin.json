@@ -1,7 +1,7 @@
 {
   "name": "coach",
   "description": "Zato: your AI health & training coach, made for Claude. Multi-platform integration, structured analysis workflows, and an intelligent context, memory & knowledge system that compounds across sessions. Sport-agnostic, connector-agnostic. Requires a separate writable workspace directory for your data.",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "author": {"name": "Helge Esch & Josua Sassen"},
   "homepage": "https://zato.coach",
   "repository": "https://github.com/zato-coach/zato-coach-plugin",
