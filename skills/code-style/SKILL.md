@@ -28,7 +28,10 @@ Pick the stack that fits the artifact — these rules are language-agnostic:
   themselves** — walk up from the script to the workspace root, set any var
   that isn't already in the environment, then read them. The documented
   command must work in a fresh shell, from a coach session, and from cron
-  alike; never make the user remember `source .env` first.
+  alike; never make the user load `.env` first. The line format (optional
+  `export`, quoted values) is in
+  `${CLAUDE_PLUGIN_ROOT}/platform-connectors/README.md` (Keys): strip
+  `export` and matching quotes.
 
 ## For Python Code
 

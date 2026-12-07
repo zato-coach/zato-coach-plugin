@@ -1,6 +1,6 @@
 ---
 name: add-connector
-description: Connect training platforms to a workspace through a Claude-native connector, a library connector or another MCP server. Configures the connection, secrets, and Platform Integration.
+description: Connect training platforms to a workspace through a Claude-native connector, a library connector or another MCP server. Configures the connection, keys, and Platform Integration.
 disable-model-invocation: true
 ---
 
@@ -53,33 +53,44 @@ keep every entry that is already there.
 - **Library connector.** One of the `connector.md` files from step 1.
   Check the runtime in `requires` (`npx` for `node`, `uvx` for `uv`) and
   offer to help install a missing one. `auth` says whether the user gets
-  an API key or follows the cookie or OAuth steps in the body. Follow the body, put the `env-vars` in `.env` (Secrets, below) and
+  an API key or follows the cookie or OAuth steps in the body. Follow the
+  body, let the user enter the `env-vars` in `.env` (Keys, below) and
   merge its `## .mcp.json block` keyed by `mcp-key`.
 - **Another MCP server.** A community project (for example on GitHub) or
   the provider's own server, remote by URL or local by command. Its docs
-  give the entry. A remote server takes a key in its entry (for example a
-  header that references `${NAME}`) or a sign-in through `/mcp` after the
-  restart; the sign-in works when the provider supports it for Claude
-  Code. Put each secret in `.env` (Secrets, below) and reference it as
-  `${NAME}` in the entry.
+  give the entry. A local server that needs keys uses the form in
+  `${CLAUDE_PLUGIN_ROOT}/platform-connectors/README.md` (Keys). A remote
+  server takes a sign-in through `/mcp` after the restart. If the provider
+  has no sign-in for Claude Code, use another way.
 - **Nothing.** Tell the user. The platform ends here, with no row: steps 4
   and 5 do not run for it. A platform with only an API can get a script in
   `toolbox/`
   (`${CLAUDE_PLUGIN_ROOT}/skills/workspace-management/references/projects.md`).
 
-**Secrets.** A secret goes in `.env` at the workspace root, one
-`export NAME="value"` line each. The workspace `.gitignore` keeps `.env`
-out of git. Create the file if it is missing; replace an existing line for
-the same name. Ask with `AskUserQuestion` (header: "API key"):
+**Keys.** A key goes in `.env` at the workspace root. Never read or print
+`.env`. Ask with `AskUserQuestion` (header: "Key"):
 
-- **Add it yourself** (recommended): give the full path of `.env` and the
-  line with a placeholder value; the user adds it. The key stays out of
-  the chat.
-- **Tell me the key**: write the line for the user. The key then appears in
-  the conversation.
+- **Add it yourself** (recommended): the user enters the key in `.env`.
+  The key stays out of the chat. Steps 1 to 3 below.
+- **Tell me the key**: the user types the key in the chat and you write
+  the `NAME=value` line to `.env`. The key then appears in the conversation.
+  Append with `printf '%s\n' 'NAME=value' >> .env`, and never print the
+  line back.
 
-If the user prefers another store, for example the `env` block of
-`.claude/settings.local.json`, use it.
+For "Add it yourself":
+
+1. If `.env` is missing, create it with one comment line that names the
+   variables, never with values. `{env-vars}` is the comma-separated list
+   of the connector's `env-vars` (for another server, the key names from
+   its docs):
+   ```bash
+   [ -e .env ] || echo "# One NAME=value line per key: {env-vars}" > .env
+   ```
+2. Open it in the default text editor: `open -e .env` on macOS,
+   `xdg-open .env` on Linux. If that fails, give the full path of `.env`.
+   In the macOS Finder, Cmd+Shift+. shows hidden files.
+3. Tell the user the lines to add, one `NAME=` line per key (names only,
+   never values), to enter each key after its `=`, and to save the file.
 
 ### 4. Update Platform Integration
 
@@ -92,11 +103,12 @@ are a hint that they need cross-platform rules.
 
 New tools load at the next session start; a server that needs sign-in
 loads after the user signs in through `/mcp`. If the tools are not
-available yet, tell the user so (relaunch with `source .env && claude` if
-a new secret was added). If they are available, verify each new platform
-now: for a library connector, run its `## Verify`; for the other ways,
-call one read-only tool. Then demonstrate the connection with a quick
-coaching insight on a recent session.
+available yet, tell the user to start a new session in the workspace
+folder. A server reads `.env` when it starts: after a key changes,
+reconnect it in `/mcp` or start a new session. If the tools are available,
+verify each new platform now: for a library connector, run its
+`## Verify`; for the other ways, call one read-only tool. Then demonstrate
+the connection with a quick coaching insight on a recent session.
 
 When the user set up another MCP server, tell them that they can add it to
 the library: `${CLAUDE_PLUGIN_ROOT}/platform-connectors/README.md` and a

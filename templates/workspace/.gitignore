@@ -18,8 +18,8 @@ Thumbs.db
 # rewrites it. dashboards/obsidian/ notes are content and stay tracked.
 .obsidian/
 
-# Environment
-.env
+# Keys: .env and its copies
+.env*
 
 # Local
 *.local*

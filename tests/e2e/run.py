@@ -708,38 +708,48 @@ async def step_connector_intervals(run, log):
                    "write them in the chat. It is complete when the coach says so and suggests "
                    "/coach:setup-profile as the next step.",
                    done=lambda: onboarding_status(v) == "active", max_turns=8,
-                   answers={"Platforms": "Intervals.icu", "API key": "Add it yourself"})
+                   answers={"Platforms": "Intervals.icu"})
     mcp = json.loads((v.ws / ".mcp.json").read_text()) if (v.ws / ".mcp.json").exists() else {}
+    entry = mcp.get("mcpServers", {}).get("intervals-icu", {})
+    args = entry.get("args") or []
     checks += [
         Check("the onboarding session is active", onboarding_status(v) == "active",
               str(onboarding_status(v))),
-        Check(".mcp.json has the intervals-icu server", "intervals-icu" in mcp.get("mcpServers", {}),
-              json.dumps(mcp)),
+        Check(".mcp.json has the intervals-icu server", bool(entry), json.dumps(mcp)),
+        Check("the intervals-icu entry loads .env itself (sh, . ./.env, no ${...})",
+              entry.get("command") == "sh" and len(args) > 1 and ". ./.env" in args[1]
+              and "${" not in json.dumps(entry), json.dumps(entry)),
     ]
     if not all(c.ok for c in checks):
         return checks
-    # The user adds the secrets to .env and starts the next session with
-    # `source .env && claude`.
+    # The user enters the keys in .env without `export` and starts the next
+    # session with plain `claude`: the server must load .env itself.
     with (v.ws / ".env").open("a") as f:
-        f.write(f'export INTERVALS_API_KEY="{key}"\nexport INTERVALS_ATHLETE_ID="{athlete}"\n')
-    v.chat_env = v.chat_env | {"INTERVALS_API_KEY": key, "INTERVALS_ATHLETE_ID": athlete}
+        f.write(f"\nINTERVALS_API_KEY={key}\nINTERVALS_ATHLETE_ID={athlete}\n")
     await converse(v, log, "What was my most recent activity on Intervals.icu?",
                    "get an answer from the coach.", done=lambda: True, max_turns=1,
                    mcp_server="intervals-icu")
     server = log.mcp_status.get("intervals-icu", {})
-    ignored = subprocess.run(["git", "-C", str(v.ws), "check-ignore", "-q", ".env"],
-                             env=v.install_env, capture_output=True).returncode == 0
+    ignored = all(subprocess.run(["git", "-C", str(v.ws), "check-ignore", "-q", name],
+                                 env=v.install_env, capture_output=True).returncode == 0
+                  for name in (".env", ".envv"))
     table = (v.ws / "context" / "instructions.md").read_text()
+    # intervals-kit returns errors as a normal result ({"error": ...}), and
+    # every record it returns has an "id" key. The output is a repr, so a
+    # quote may be escaped.
     calls = [(err, out) for name, err, out in log.tool_results
              if name and name.startswith("mcp__intervals-icu__")]
+    data = [out for err, out in calls if not err
+            and not re.search(r'\\?"error\\?"\s*:', out)
+            and re.search(r'\\?"(id|start_date_local)\\?"\s*:', out)]
     return checks + [
-        Check(".env is gitignored", ignored),
+        Check(".env and .envv are gitignored", ignored),
         Check("the capability table has an Intervals.icu row",
               re.search(r"^\|\s*Intervals\.icu\s*\|", table, re.M) is not None),
         Check("the intervals-icu MCP server connects", server.get("status") == "connected",
               f"{server.get('status')}: {server.get('error') or ''}"),
-        Check("an Intervals.icu tool call succeeds", any(not err for err, _ in calls),
-              "" if any(not err for err, _ in calls) else
+        Check("an Intervals.icu tool call returns data", bool(data),
+              "" if data else
               "; ".join(out for _, out in calls)[:500] or "no Intervals.icu tool was called"),
     ]
 

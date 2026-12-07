@@ -29,8 +29,8 @@ Guide the user step by step, in a browser:
 3. Copy the key. Garmin shows it once. Garmin emails a reminder about a
    week before it expires; a new key replaces the old one.
 
-```bash
-export GARMIN_PERSONAL_API_KEY="your-personal-api-key"
+```
+GARMIN_PERSONAL_API_KEY=your-personal-api-key
 ```
 
 ## Verify
@@ -43,10 +43,7 @@ without an auth error.
 
 ```json
 "garmin": {
-  "command": "uvx",
-  "args": ["garmin-personal-mcp"],
-  "env": {
-    "GARMIN_PERSONAL_API_KEY": "${GARMIN_PERSONAL_API_KEY}"
-  }
+  "command": "sh",
+  "args": ["-c", "set -a; . ./.env; set +a; exec uvx garmin-personal-mcp"]
 }
 ```

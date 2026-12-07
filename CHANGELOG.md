@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.2.3 (2026-12-06)
+
+Workspace version 2. After you update the plugin, the coach walks you through migration 002 in your next session.
+
+- Connector keys: each connector that needs keys loads the workspace `.env` when it starts. You do not run `source .env` before `claude`, and the Claude desktop app works the same way.
+- `/coach:add-connector` opens `.env` in your text editor so that you enter the key there. You can also tell the coach the key in the chat, but we do not recommend it.
+- Migration 002 rewrites existing connector entries in `.mcp.json`, adds `.env*` to `.gitignore` and untracks tracked `.env*` files after it asks you.
+- Obsidian with Claudian: the connectors read `.env` themselves. You do not copy keys into the Claudian settings.
+- README: the Requirements name the model to use, and a pointer to the demo workspace lets you look around first.
+
 ## 0.2.2 (2026-12-05)
 
 - The end-of-turn check blocks when a file the turn changed has a summary or a pin title over budget, also when the coach wrote it through Bash or a script.

@@ -89,9 +89,6 @@ version control (local only by default).
    folder, or click reload (circular arrow) in the connectors panel on the
    right. Then the connectors load.
 
-Not yet tested in the desktop app: connectors that keep their key in `.env`
-(Garmin, Hevy, Intervals.icu) and the plugin update.
-
 ### Terminal
 
 1. Create the workspace folder.
@@ -113,9 +110,8 @@ Not yet tested in the desktop app: connectors that keep their key in `.env`
    Then type `/coach:onboard`.
 5. Exit Claude Code (`/exit`) and start it again, so that the connectors load:
    ```bash
-   source .env && claude
+   claude
    ```
-   (Use `claude` only if there is no `.env`.)
 
 ### After onboarding
 
@@ -130,10 +126,7 @@ Not yet tested in the desktop app: connectors that keep their key in `.env`
    - **Dataview** (0.5.68 or newer), for the dashboards.
      `dashboards/obsidian/obsidian.md` in your workspace has the one-time
      setup.
-   - **Claudian**, to chat with the coach inside Obsidian. Claudian does not
-     run `source .env`: copy the variables from `.env` into **Settings →
-     General → Environment → Shared Environment**, one `NAME=value` line
-     each.
+   - **Claudian**, to chat with the coach inside Obsidian.
    - **Hidden Folder Access** (optional), to show dot-folders such as
      `.claude/` in the file explorer.
 3. Start coaching. Ask a question, review your last session
@@ -143,8 +136,7 @@ Every session after that, open the workspace folder in one of these:
 
 - **Desktop app**: a new session in the **Code** tab with the workspace
   folder selected.
-- **Terminal**: `source .env && claude` in the workspace folder (or `claude`
-  if there is no `.env`).
+- **Terminal**: `claude` in the workspace folder.
 - **Obsidian**: open Claudian.
 
 To update the plugin, run this in the workspace folder:
@@ -155,7 +147,8 @@ claude plugin update coach@zato-marketplace --scope project
 
 Or update from inside Claude Code: `/plugin` → **Marketplaces** →
 `zato-marketplace`. There you can also **Enable auto-update**. Then run
-`/reload-plugins` or start a new session. The coach walks you through any
+`/reload-plugins` or start a new session. In the desktop app: **Settings** →
+**Plugin** → **Coach** → **Update**. The coach walks you through any
 workspace migrations the update needs.
 
 If something does not work, ask the coach in the chat.
@@ -181,9 +174,8 @@ contain and how to turn them off.
 
 - **The model provider** (Anthropic by default) gets the conversation: your
   messages, the coach's answers, and every file and connector result the
-  coach reads. A key that you type into the chat goes there too. When you set
-  up a connector, choose the option that keeps the key out of the chat (for
-  example **Add it yourself**).
+  coach reads. A key that you type into the chat goes there too. The coach
+  opens `.env` for you to enter your API keys, so they stay out of the chat.
 - **Your training platforms**: local connectors run on your machine and call
   the platforms directly with your credentials. A Claude-native connector or
   a remote MCP server runs at its provider, which gets your sign-in or key.

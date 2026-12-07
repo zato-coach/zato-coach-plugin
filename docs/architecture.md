@@ -67,8 +67,9 @@ The scaffold in `templates/workspace/` also creates files outside the
 document corpus: `.claude/settings.json` (binds the plugin to the folder
 and allows the query CLI calls), `.obsidian/` (vault config), `.gitignore`
 and `.workspace-version` (the schema version, an integer). The scaffold
-also has `.mcp.json`, the MCP connector config. The user creates `.env`
-for the connector secrets; `.gitignore` keeps it out of git.
+also has `.mcp.json`, the MCP connector config. The connector keys live
+in `.env`; each server that needs keys loads `.env` when it starts
+(`platform-connectors/README.md`, Keys).
 
 The plugin lives at a path that the workspace does not know. Skills write
 `${CLAUDE_PLUGIN_ROOT}/...`, which Claude Code replaces when it loads the

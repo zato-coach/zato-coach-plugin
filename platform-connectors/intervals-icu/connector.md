@@ -18,9 +18,9 @@ sleep, HRV, readiness.
 The user creates an API key in Intervals.icu: Settings, Developer, API key.
 They also need their athlete ID, visible in the URL (for example `i12345`).
 
-```bash
-export INTERVALS_API_KEY="your-api-key"
-export INTERVALS_ATHLETE_ID="i12345"
+```
+INTERVALS_API_KEY=your-api-key
+INTERVALS_ATHLETE_ID=i12345
 ```
 
 ## Verify
@@ -31,11 +31,7 @@ Fetch a recent activity.
 
 ```json
 "intervals-icu": {
-  "command": "uvx",
-  "args": ["intervals-kit"],
-  "env": {
-    "INTERVALS_ATHLETE_ID": "${INTERVALS_ATHLETE_ID}",
-    "INTERVALS_API_KEY": "${INTERVALS_API_KEY}"
-  }
+  "command": "sh",
+  "args": ["-c", "set -a; . ./.env; set +a; exec uvx intervals-kit"]
 }
 ```

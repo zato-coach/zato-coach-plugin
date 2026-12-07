@@ -196,8 +196,16 @@ A platform connects in one of three ways:
   With a token from `claude setup-token`, use one of the other ways.
 - **Any other MCP server** in your workspace `.mcp.json`, as in any Claude
   Code project: a community project or the provider's own server, as a
-  remote server by URL or a local command. Its keys go in `.env`, or you
-  sign in through `/mcp`.
+  remote server by URL or a local command. Some servers need a sign-in
+  through `/mcp`.
+
+The keys of the connectors that run on your machine (local connectors)
+live in `.env` at the workspace root, one `NAME=value` line each. Git ignores it. When you connect a platform, the
+coach opens `.env` in your text editor and you enter the key there. We
+recommend this over typing the key in the chat. A local connector reads `.env` itself each time it starts.
+After you change a key, reconnect the server in `/mcp` or start a new
+session. In the macOS Finder, Cmd+Shift+. shows hidden files such as
+`.env`. The entry form: [Keys](../platform-connectors/README.md#keys).
 
 Onboarding and `/coach:add-connector` check with you which ways exist for a
 platform, set up the one you pick, and add the platform to the capability
